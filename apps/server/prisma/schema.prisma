@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output        = "../src/generated/prisma"
+  moduleFormat  = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Room {
+  id         String      @id @default(cuid())
+  code       String      @unique
+  maxMembers Int         @default(2)
+  createdAt  DateTime    @default(now())
+
+  turnGuestId String?
+
+  members    RoomMember[]
+  queue      QueueItem[]
+  messages   ChatMessage[]
+}
+
+model RoomMember {
+  id        String   @id @default(cuid())
+  roomId    String
+  guestId   String
+  nickname  String
+  role      String   @default("listener") // "host" | "listener"
+  joinedAt  DateTime @default(now())
+
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, guestId])
+  @@index([roomId])
+}
+
+model QueueItem {
+  id             String   @id @default(cuid())
+
+  roomId         String
+  room           Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  addedByGuestId String
+  order          Int
+
+  trackId        String
+  youtubeVideo YoutubeVideo @relation(fields: [trackId], references: [id], onDelete: Restrict)
+
+  createdAt      DateTime @default(now())
+
+  @@index([trackId])
+}
+
+model YoutubeVideo {
+  id String @id // videoId (11 символов)
+  title String
+  channelTitle String
+  thumbnailUrl String?
+  durationSec Int?
+
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  queueItems QueueItem[]
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  guestId   String
+  text      String
+  createdAt DateTime @default(now())
+
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt])
+}

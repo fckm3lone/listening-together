@@ -1,0 +1,174 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddToQueueInput {
+  code: String!
+  guestId: String!
+  trackId: String!
+}
+
+input CreateRoomInput {
+  guestId: String!
+  nickname: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input JoinRoomInput {
+  code: String!
+  guestId: String!
+  nickname: String!
+}
+
+type Mutation {
+  addToQueue(input: AddToQueueInput!): Room!
+  createRoom(input: CreateRoomInput!): Room!
+  joinRoom(input: JoinRoomInput!): Room!
+  nextAndSetTrack(input: NextAndSetTrackInput!): NextAndSetTrackResult!
+  pause(input: PlaybackCommandInput!): PlaybackState
+  pickNextTrack(input: NextTrackInput!): NextTrack!
+  play(input: PlaybackCommandInput!): PlaybackState
+  playbackHeartbeat(input: PlaybackHeartbeatInput!): PlaybackState
+  prsenceHeartbeat(input: PresenceHertbeatInput!): PresenceState
+  removeFromQueue(input: RemoveFromQueueInput!): Room!
+  reportTrackEnded(input: ReportTrackEndedInput!): NextAndSetTrackResult!
+  seek(input: PlaybackCommandInput!): PlaybackState
+  setCurrentTrack(input: PlaybackCommandInput!): PlaybackState
+}
+
+input NextAndSetTrackInput {
+  autoPlay: Boolean! = true
+  code: String!
+  guestId: String!
+}
+
+type NextAndSetTrackResult {
+  next: NextTrack!
+  playback: PlaybackState
+  room: Room
+}
+
+type NextTrack {
+  reason: String!
+  selectedByGuestId: String
+  trackId: String
+}
+
+input NextTrackInput {
+  code: String!
+  guestId: String!
+}
+
+input PlaybackCommandInput {
+  code: String!
+  guestId: String!
+  positionMs: Int
+  trackId: String
+}
+
+input PlaybackHeartbeatInput {
+  code: String!
+  guestId: String!
+  positionMs: Int!
+}
+
+type PlaybackState {
+  isPlaying: Boolean!
+  positionMs: Int!
+  serverTs: Float!
+  trackId: String
+  updatedAt: DateTime!
+}
+
+input PresenceHertbeatInput {
+  code: String!
+  guestId: String!
+}
+
+type PresenceState {
+  code: String!
+  onlineGuestIds: [String!]!
+}
+
+type Query {
+  getPlayback(code: String!): PlaybackState
+  room(code: String!): Room!
+  roomPresence(code: String!): PresenceState!
+  roomState(code: String!): RoomState!
+  searchYoutube(limit: Float, onlyMusic: Boolean, pageToken: String!, term: String!): YoutubeSearchPage!
+  youtubeVideo(id: String!): YoutubeVideo
+}
+
+type QueueItem {
+  addedByGuestId: String!
+  createdAt: DateTime!
+  id: String!
+  order: Int!
+  trackId: String!
+  youtubeVideo: YoutubeVideo
+}
+
+input RemoveFromQueueInput {
+  code: String!
+  guestId: String!
+  queueItemId: String!
+}
+
+input ReportTrackEndedInput {
+  code: String!
+  guestId: String!
+  trackId: String!
+}
+
+type Room {
+  code: String!
+  createdAt: DateTime!
+  id: String!
+  maxMembers: Float!
+  members: [RoomMember!]!
+  playback: PlaybackState
+  queue: [QueueItem!]!
+  turnGuestId: String
+}
+
+type RoomDeletedEvent {
+  code: String!
+  reason: String!
+}
+
+type RoomMember {
+  guestId: String!
+  joinedAt: DateTime!
+  nickname: String!
+  role: String!
+}
+
+type RoomState {
+  playback: PlaybackState
+  presence: PresenceState!
+  room: Room
+}
+
+type Subscription {
+  playbackUpdated(code: String!): PlaybackState
+  presenceUpdated(code: String!): PresenceState!
+  queueUpdated(code: String!): Room!
+  roomDeleted(code: String!): RoomDeletedEvent!
+}
+
+type YoutubeSearchPage {
+  items: [YoutubeVideo!]!
+  nextPageToken: String
+}
+
+type YoutubeVideo {
+  channelTitle: String!
+  durationSec: Int
+  id: String!
+  thumbnailUrl: String
+  title: String!
+}
