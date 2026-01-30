@@ -1,12 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 /*---break---
   */
 
-
 :root {
-  --font-size: 16px;
-   --background: oklch(0.09 0.02 260);
+  --spacing: clamp(0.225rem, 0.18rem + 0.2vw, 0.25rem);
+  --font-size: clamp(14px, 12px + 0.5vw, 16px);
+  --background: oklch(0.09 0.02 260);
   --foreground: oklch(0.98 0.01 260);
   --card: oklch(0.12 0.03 260);
   --card-foreground: oklch(0.98 0.01 260);
@@ -18,7 +19,7 @@
   --secondary-foreground: oklch(0.98 0.01 260);
   --muted: oklch(0.18 0.03 260);
   --muted-foreground: oklch(0.65 0.02 260);
-  --accent: oklch(0.55 0.20 290);
+  --accent: oklch(0.55 0.2 290);
   --accent-foreground: oklch(0.98 0.01 260);
   --destructive: oklch(0.55 0.22 10);
   --destructive-foreground: oklch(0.98 0.01 260);
@@ -28,8 +29,8 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --chart-1: oklch(0.65 0.25 280);
-  --chart-2: oklch(0.60 0.22 240);
-  --chart-3: oklch(0.70 0.20 320);
+  --chart-2: oklch(0.6 0.22 240);
+  --chart-3: oklch(0.7 0.2 320);
   --chart-4: oklch(0.65 0.18 200);
   --chart-5: oklch(0.68 0.24 340);
   --sidebar: oklch(0.12 0.03 260);
@@ -39,10 +40,9 @@
   --sidebar-primary-foreground: oklch(0.98 0.01 260);
   --sidebar-accent: oklch(0.18 0.03 260);
   --sidebar-accent-foreground: oklch(0.98 0.01 260);
-  --sidebar-border: oklch(0.20 0.04 260);
+  --sidebar-border: oklch(0.2 0.04 260);
   --sidebar-ring: oklch(0.65 0.25 280);
 }
-
 
 @theme inline {
   --color-background: var(--background);
@@ -90,19 +90,23 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50 transition-colors duration-[250] ;
+    @apply border-border outline-ring/50 transition-colors duration-[250];
   }
 
   body {
-    @apply bg-background text-foreground transition-colors;
-   
+    @apply bg-background text-foreground transition-all duration-300;
   }
 
-  html, body {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;  /* Chrome/Safari */
-  -moz-osx-font-smoothing: grayscale;  /* Firefox на macOS */
-}
+  button {
+    @apply transition-all duration-300;
+  }
+
+  html,
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased; /* Chrome/Safari */
+    -moz-osx-font-smoothing: grayscale; /* Firefox на macOS */
+  }
 
   /**
   * Default typography styles for HTML elements (h1-h4, p, label, button, input).
@@ -110,6 +114,14 @@
   */
 
   html {
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
     font-size: var(--font-size);
   }
 

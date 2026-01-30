@@ -90,6 +90,8 @@ export const RoomMemberScalarFieldEnum = {
   roomId: 'roomId',
   guestId: 'guestId',
   nickname: 'nickname',
+  title: 'title',
+  avatar: 'avatar',
   role: 'role',
   joinedAt: 'joinedAt'
 } as const

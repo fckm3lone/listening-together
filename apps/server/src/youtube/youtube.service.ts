@@ -1,9 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { CreateYoutubeInput } from './dto/create-youtube.input';
-import { UpdateYoutubeInput } from './dto/update-youtube.input';
-import { RedisService } from 'src/redis/redis.service';
-import { createHash } from 'crypto';
-import { title } from 'process';
+import { Injectable } from "@nestjs/common";
+import { RedisService } from "src/redis/redis.service";
+import { createHash } from "crypto";
+import { title } from "process";
 
 type SearchArgs = {
   term: string;
@@ -21,7 +19,7 @@ export class YoutubeService {
   private apiKey = process.env.YOUTUBE_API_KEY!;
 
   private hashKey(obj: any) {
-    return createHash('sha1').update(JSON.stringify(obj)).digest('hex');
+    return createHash("sha1").update(JSON.stringify(obj)).digest("hex");
   }
 
   // КЛЮЧ ДЛЯ ХРАНЕНИЯ РЕЗУЛЬТАТОВ ПОИСКА
@@ -36,11 +34,11 @@ export class YoutubeService {
 
   // FETCH запрос на YOUTUBE API V3
   private async ytFetch(path: string, params: Record<string, string>) {
-    if (!this.apiKey) throw new Error('YOUTUBE_API_KEY is not set');
+    if (!this.apiKey) throw new Error("YOUTUBE_API_KEY is not set");
 
     const url = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-    url.searchParams.set('key', this.apiKey);
+    url.searchParams.set("key", this.apiKey);
 
     const res = await fetch(url.toString());
     if (!res.ok)
@@ -65,10 +63,10 @@ export class YoutubeService {
     const paramsForCache: SearchArgs = {
       term: args.term,
       limit,
-      pageToken: args.pageToken ?? '',
-      regionCode: args.regionCode ?? process.env.YOUTUBE_DEFAULT_REGION ?? 'US',
+      pageToken: args.pageToken ?? "",
+      regionCode: args.regionCode ?? process.env.YOUTUBE_DEFAULT_REGION ?? "US",
       relevanceLanguage:
-        args.relevanceLanguage ?? process.env.YOUTUBE_DEFAULT_LANGUAGE ?? 'en',
+        args.relevanceLanguage ?? process.env.YOUTUBE_DEFAULT_LANGUAGE ?? "en",
       onlyMusic: !!args.onlyMusic,
     };
 
@@ -76,16 +74,16 @@ export class YoutubeService {
     const cached = await this.redis.get(cacheKey);
     if (cached) return JSON.parse(cached);
 
-    const json = await this.ytFetch('search', {
-      part: 'snippet',
+    const json = await this.ytFetch("search", {
+      part: "snippet",
       q: args.term,
-      type: 'video',
+      type: "video",
       maxResults: String(Math.min(limit, 50)),
-      pageToken: args.pageToken ?? '',
-      regionCode: args.regionCode ?? process.env.YOUTUBE_DEFAULT_REGION ?? 'US',
+      pageToken: args.pageToken ?? "",
+      regionCode: args.regionCode ?? process.env.YOUTUBE_DEFAULT_REGION ?? "US",
       relevanceLanguage:
-        args.relevanceLanguage ?? process.env.YOUTUBE_DEFAULT_LANGUAGE ?? 'en',
-      videoCategoryId: args.onlyMusic ? '10' : '',
+        args.relevanceLanguage ?? process.env.YOUTUBE_DEFAULT_LANGUAGE ?? "en",
+      videoCategoryId: args.onlyMusic ? "10" : "",
     });
 
     const baseItems = (json.items ?? [])
@@ -112,8 +110,8 @@ export class YoutubeService {
 
   // ПОЛУЧИТЬ ВСЕ META-ДАННЫЕ ВИДЕО
   async getVideoById(id: string) {
-    const json = await this.ytFetch('videos', {
-      part: 'snippet, contentDetails',
+    const json = await this.ytFetch("videos", {
+      part: "snippet, contentDetails",
       id,
     });
 

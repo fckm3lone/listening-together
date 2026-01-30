@@ -29,6 +29,8 @@ export type RoomMemberMinAggregateOutputType = {
   roomId: string | null
   guestId: string | null
   nickname: string | null
+  title: string | null
+  avatar: string | null
   role: string | null
   joinedAt: Date | null
 }
@@ -38,6 +40,8 @@ export type RoomMemberMaxAggregateOutputType = {
   roomId: string | null
   guestId: string | null
   nickname: string | null
+  title: string | null
+  avatar: string | null
   role: string | null
   joinedAt: Date | null
 }
@@ -47,6 +51,8 @@ export type RoomMemberCountAggregateOutputType = {
   roomId: number
   guestId: number
   nickname: number
+  title: number
+  avatar: number
   role: number
   joinedAt: number
   _all: number
@@ -58,6 +64,8 @@ export type RoomMemberMinAggregateInputType = {
   roomId?: true
   guestId?: true
   nickname?: true
+  title?: true
+  avatar?: true
   role?: true
   joinedAt?: true
 }
@@ -67,6 +75,8 @@ export type RoomMemberMaxAggregateInputType = {
   roomId?: true
   guestId?: true
   nickname?: true
+  title?: true
+  avatar?: true
   role?: true
   joinedAt?: true
 }
@@ -76,6 +86,8 @@ export type RoomMemberCountAggregateInputType = {
   roomId?: true
   guestId?: true
   nickname?: true
+  title?: true
+  avatar?: true
   role?: true
   joinedAt?: true
   _all?: true
@@ -158,6 +170,8 @@ export type RoomMemberGroupByOutputType = {
   roomId: string
   guestId: string
   nickname: string
+  title: string | null
+  avatar: string | null
   role: string
   joinedAt: Date
   _count: RoomMemberCountAggregateOutputType | null
@@ -188,6 +202,8 @@ export type RoomMemberWhereInput = {
   roomId?: Prisma.StringFilter<"RoomMember"> | string
   guestId?: Prisma.StringFilter<"RoomMember"> | string
   nickname?: Prisma.StringFilter<"RoomMember"> | string
+  title?: Prisma.StringNullableFilter<"RoomMember"> | string | null
+  avatar?: Prisma.StringNullableFilter<"RoomMember"> | string | null
   role?: Prisma.StringFilter<"RoomMember"> | string
   joinedAt?: Prisma.DateTimeFilter<"RoomMember"> | Date | string
   room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
@@ -198,6 +214,8 @@ export type RoomMemberOrderByWithRelationInput = {
   roomId?: Prisma.SortOrder
   guestId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   room?: Prisma.RoomOrderByWithRelationInput
@@ -212,6 +230,8 @@ export type RoomMemberWhereUniqueInput = Prisma.AtLeast<{
   roomId?: Prisma.StringFilter<"RoomMember"> | string
   guestId?: Prisma.StringFilter<"RoomMember"> | string
   nickname?: Prisma.StringFilter<"RoomMember"> | string
+  title?: Prisma.StringNullableFilter<"RoomMember"> | string | null
+  avatar?: Prisma.StringNullableFilter<"RoomMember"> | string | null
   role?: Prisma.StringFilter<"RoomMember"> | string
   joinedAt?: Prisma.DateTimeFilter<"RoomMember"> | Date | string
   room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
@@ -222,6 +242,8 @@ export type RoomMemberOrderByWithAggregationInput = {
   roomId?: Prisma.SortOrder
   guestId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   _count?: Prisma.RoomMemberCountOrderByAggregateInput
@@ -237,6 +259,8 @@ export type RoomMemberScalarWhereWithAggregatesInput = {
   roomId?: Prisma.StringWithAggregatesFilter<"RoomMember"> | string
   guestId?: Prisma.StringWithAggregatesFilter<"RoomMember"> | string
   nickname?: Prisma.StringWithAggregatesFilter<"RoomMember"> | string
+  title?: Prisma.StringNullableWithAggregatesFilter<"RoomMember"> | string | null
+  avatar?: Prisma.StringNullableWithAggregatesFilter<"RoomMember"> | string | null
   role?: Prisma.StringWithAggregatesFilter<"RoomMember"> | string
   joinedAt?: Prisma.DateTimeWithAggregatesFilter<"RoomMember"> | Date | string
 }
@@ -244,7 +268,9 @@ export type RoomMemberScalarWhereWithAggregatesInput = {
 export type RoomMemberCreateInput = {
   id?: string
   guestId: string
-  nickname: string
+  nickname?: string
+  title?: string | null
+  avatar?: string | null
   role?: string
   joinedAt?: Date | string
   room: Prisma.RoomCreateNestedOneWithoutMembersInput
@@ -254,7 +280,9 @@ export type RoomMemberUncheckedCreateInput = {
   id?: string
   roomId: string
   guestId: string
-  nickname: string
+  nickname?: string
+  title?: string | null
+  avatar?: string | null
   role?: string
   joinedAt?: Date | string
 }
@@ -263,6 +291,8 @@ export type RoomMemberUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   room?: Prisma.RoomUpdateOneRequiredWithoutMembersNestedInput
@@ -273,6 +303,8 @@ export type RoomMemberUncheckedUpdateInput = {
   roomId?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -281,7 +313,9 @@ export type RoomMemberCreateManyInput = {
   id?: string
   roomId: string
   guestId: string
-  nickname: string
+  nickname?: string
+  title?: string | null
+  avatar?: string | null
   role?: string
   joinedAt?: Date | string
 }
@@ -290,6 +324,8 @@ export type RoomMemberUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -299,6 +335,8 @@ export type RoomMemberUncheckedUpdateManyInput = {
   roomId?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -323,6 +361,8 @@ export type RoomMemberCountOrderByAggregateInput = {
   roomId?: Prisma.SortOrder
   guestId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  avatar?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
 }
@@ -332,6 +372,8 @@ export type RoomMemberMaxOrderByAggregateInput = {
   roomId?: Prisma.SortOrder
   guestId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  avatar?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
 }
@@ -341,6 +383,8 @@ export type RoomMemberMinOrderByAggregateInput = {
   roomId?: Prisma.SortOrder
   guestId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  avatar?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
 }
@@ -390,7 +434,9 @@ export type RoomMemberUncheckedUpdateManyWithoutRoomNestedInput = {
 export type RoomMemberCreateWithoutRoomInput = {
   id?: string
   guestId: string
-  nickname: string
+  nickname?: string
+  title?: string | null
+  avatar?: string | null
   role?: string
   joinedAt?: Date | string
 }
@@ -398,7 +444,9 @@ export type RoomMemberCreateWithoutRoomInput = {
 export type RoomMemberUncheckedCreateWithoutRoomInput = {
   id?: string
   guestId: string
-  nickname: string
+  nickname?: string
+  title?: string | null
+  avatar?: string | null
   role?: string
   joinedAt?: Date | string
 }
@@ -437,6 +485,8 @@ export type RoomMemberScalarWhereInput = {
   roomId?: Prisma.StringFilter<"RoomMember"> | string
   guestId?: Prisma.StringFilter<"RoomMember"> | string
   nickname?: Prisma.StringFilter<"RoomMember"> | string
+  title?: Prisma.StringNullableFilter<"RoomMember"> | string | null
+  avatar?: Prisma.StringNullableFilter<"RoomMember"> | string | null
   role?: Prisma.StringFilter<"RoomMember"> | string
   joinedAt?: Prisma.DateTimeFilter<"RoomMember"> | Date | string
 }
@@ -444,7 +494,9 @@ export type RoomMemberScalarWhereInput = {
 export type RoomMemberCreateManyRoomInput = {
   id?: string
   guestId: string
-  nickname: string
+  nickname?: string
+  title?: string | null
+  avatar?: string | null
   role?: string
   joinedAt?: Date | string
 }
@@ -453,6 +505,8 @@ export type RoomMemberUpdateWithoutRoomInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -461,6 +515,8 @@ export type RoomMemberUncheckedUpdateWithoutRoomInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -469,6 +525,8 @@ export type RoomMemberUncheckedUpdateManyWithoutRoomInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   guestId?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.StringFieldUpdateOperationsInput | string
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -480,6 +538,8 @@ export type RoomMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   roomId?: boolean
   guestId?: boolean
   nickname?: boolean
+  title?: boolean
+  avatar?: boolean
   role?: boolean
   joinedAt?: boolean
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
@@ -490,6 +550,8 @@ export type RoomMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   roomId?: boolean
   guestId?: boolean
   nickname?: boolean
+  title?: boolean
+  avatar?: boolean
   role?: boolean
   joinedAt?: boolean
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
@@ -500,6 +562,8 @@ export type RoomMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   roomId?: boolean
   guestId?: boolean
   nickname?: boolean
+  title?: boolean
+  avatar?: boolean
   role?: boolean
   joinedAt?: boolean
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
@@ -510,11 +574,13 @@ export type RoomMemberSelectScalar = {
   roomId?: boolean
   guestId?: boolean
   nickname?: boolean
+  title?: boolean
+  avatar?: boolean
   role?: boolean
   joinedAt?: boolean
 }
 
-export type RoomMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roomId" | "guestId" | "nickname" | "role" | "joinedAt", ExtArgs["result"]["roomMember"]>
+export type RoomMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roomId" | "guestId" | "nickname" | "title" | "avatar" | "role" | "joinedAt", ExtArgs["result"]["roomMember"]>
 export type RoomMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
 }
@@ -535,6 +601,8 @@ export type $RoomMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     roomId: string
     guestId: string
     nickname: string
+    title: string | null
+    avatar: string | null
     role: string
     joinedAt: Date
   }, ExtArgs["result"]["roomMember"]>
@@ -965,6 +1033,8 @@ export interface RoomMemberFieldRefs {
   readonly roomId: Prisma.FieldRef<"RoomMember", 'String'>
   readonly guestId: Prisma.FieldRef<"RoomMember", 'String'>
   readonly nickname: Prisma.FieldRef<"RoomMember", 'String'>
+  readonly title: Prisma.FieldRef<"RoomMember", 'String'>
+  readonly avatar: Prisma.FieldRef<"RoomMember", 'String'>
   readonly role: Prisma.FieldRef<"RoomMember", 'String'>
   readonly joinedAt: Prisma.FieldRef<"RoomMember", 'DateTime'>
 }

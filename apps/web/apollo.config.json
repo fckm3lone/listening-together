@@ -1,0 +1,8 @@
+{
+  "client": {
+    "service": {
+      "name": "listening-together",
+      "url": "http://localhost:4000/graphql"
+    }
+  }
+}

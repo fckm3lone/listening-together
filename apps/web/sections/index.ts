@@ -1,5 +1,6 @@
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { Main } from "./Main";
+import { RoomRoot } from "./RoomRoot";
+import { RoomStart } from "./RoomStart";
 
-export {Main, Footer, Header}
+export { RoomRoot, RoomStart, Footer, Header };

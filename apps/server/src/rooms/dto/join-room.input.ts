@@ -10,4 +10,10 @@ export class JoinRoomInput {
 
   @Field()
   nickname!: string;
+
+  @Field({ nullable: true })
+  title?: string;
+
+  @Field()
+  avatar!: string;
 }

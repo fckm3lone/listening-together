@@ -6,19 +6,25 @@ import {
   Int,
   ResolveField,
   Parent,
-} from '@nestjs/graphql';
-import { RoomsService } from './rooms.service';
-import { Room } from './entities/room.entity';
-import { CreateRoomInput } from './dto/create-room.input';
-import { JoinRoomInput } from './dto/join-room.input';
-import { PlaybackService } from '../playback/playback.service';
-import { PlaybackState } from '../playback/entities/playback-state.entity';
+  Subscription,
+} from "@nestjs/graphql";
+import { RoomsService } from "./rooms.service";
+import { Room } from "./entities/room.entity";
+import { CreateRoomInput } from "./dto/create-room.input";
+import { JoinRoomInput } from "./dto/join-room.input";
+import { PlaybackService } from "../playback/playback.service";
+import { PlaybackState } from "../playback/entities/playback-state.entity";
+import Commander from "ioredis/built/utils/Commander";
+import { Inject } from "@nestjs/common";
+import { PUB_SUB } from "src/realtime/pubsub.provider";
+import { UpdateMemberProfileInput } from "./dto/update-member-profile.input";
 
 @Resolver(() => Room)
 export class RoomsResolver {
   constructor(
     private readonly rooms: RoomsService,
     private readonly playbackService: PlaybackService,
+    @Inject(PUB_SUB) private readonly pubSub: any,
   ) {}
 
   @ResolveField(() => PlaybackState, { nullable: true })
@@ -26,18 +32,71 @@ export class RoomsResolver {
     return this.playbackService.getPlayback(room.code);
   }
 
-  @Mutation(() => Room)
-  createRoom(@Args('input') input: CreateRoomInput) {
-    return this.rooms.createRoom(input.guestId, input.nickname);
+  @Subscription(() => Room, {
+    filter: (payload, variables) => payload.roomUpdated.code === variables.code,
+    resolve: (payload) => {
+      const room = payload.roomUpdated.room;
+      if (!room?.members) return room;
+      return {
+        ...room,
+        members: room.members.map((member) => ({
+          ...member,
+          joinedAt:
+            member.joinedAt instanceof Date
+              ? member.joinedAt
+              : new Date(member.joinedAt),
+        })),
+      };
+    },
+  })
+  roomUpdated(@Args("code") code: string) {
+    return this.pubSub.asyncIterableIterator("ROOM_UPDATED");
   }
 
   @Mutation(() => Room)
-  joinRoom(@Args('input') input: JoinRoomInput) {
-    return this.rooms.joinRoom(input.code, input.guestId, input.nickname);
+  async updateMemberProfile(@Args("input") input: UpdateMemberProfileInput) {
+    const room = await this.rooms.updateMemberProfile(input.code, input.guestId, {
+      nickname: input.nickname,
+      title: input.title,
+      avatar: input.avatar,
+    });
+
+    await this.pubSub.publish("ROOM_UPDATED", {
+      roomUpdated: { code: input.code, room },
+    });
+
+    return room;
+  }
+
+  @Mutation(() => Room)
+  createRoom(@Args("input") input: CreateRoomInput) {
+    return this.rooms.createRoom(
+      input.guestId,
+      input.nickname,
+      input.avatar,
+      input.title,
+    );
+  }
+
+  @Mutation(() => Room)
+  async joinRoom(@Args("input") input: JoinRoomInput) {
+    const room = await this.rooms.joinRoom(
+      input.code,
+      input.guestId,
+      input.nickname,
+      input.avatar,
+      input.title,
+    );
+
+    await this.pubSub.publish("ROOM_UPDATED", {
+      roomUpdated: { code: input.code, room },
+    });
+
+    return room;
   }
 
   @Query(() => Room)
-  room(@Args('code') code: string) {
+  room(@Args("code") code: string) {
     return this.rooms.getRoom(code);
   }
 }

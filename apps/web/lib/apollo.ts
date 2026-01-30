@@ -13,7 +13,7 @@ function getConnectionParams() {
   if (typeof window === "undefined") return;
   return {
     guestId: localStorage.getItem("guestId") ?? undefined,
-    roomCode: localStorage.getItem("roomCode") ?? undefined,
+    code: localStorage.getItem("roomCode") ?? undefined,
   };
 }
 
@@ -26,7 +26,7 @@ export function makeApolloClient() {
       : new GraphQLWsLink(
           createClient({
             url: wsUrl,
-            connectionParams: getConnectionParams(),
+            connectionParams: () => getConnectionParams(),
             lazy: true,
             retryAttempts: 5,
           }),
@@ -38,7 +38,9 @@ export function makeApolloClient() {
       : ApolloLink.split(
           ({ query }) => {
             const def = getMainDefinition(query);
-            return def.kind === "OperationDefinition" && def.operation === "subscription";
+            return (
+              def.kind === "OperationDefinition" && def.operation === "subscription"
+            );
           },
           wsLink,
           httpLink,
@@ -46,6 +48,11 @@ export function makeApolloClient() {
 
   return new ApolloClient({
     link,
-    cache: new InMemoryCache(),
+    cache: new InMemoryCache({
+      typePolicies: {
+        Room: { keyFields: ["code"] },
+        RoomMember: { keyFields: ["guestId"] },
+      },
+    }),
   });
 }

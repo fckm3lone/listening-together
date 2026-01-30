@@ -25,7 +25,14 @@ export class PlaybackResolver {
     nullable: true,
     filter: (payload, variables) =>
       payload?.playbackUpdated?.code === variables.code,
-    resolve: (payload) => payload.playbackUpdated.state,
+    resolve: (payload) => {
+      const state = payload?.playbackUpdated?.state;
+      if (!state) return state;
+      if (state.updatedAt && typeof state.updatedAt === 'string') {
+        return { ...state, updatedAt: new Date(state.updatedAt) };
+      }
+      return state;
+    },
   })
   playbackUpdated(@Args('code') code: string) {
     return this.pubSub.asyncIterableIterator('PLAYBACK_UPDATED');

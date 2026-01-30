@@ -15,6 +15,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { PresenceService } from './presence/presence.service';
 import { PUB_SUB } from './realtime/pubsub.provider';
 import { YoutubeModule } from './youtube/youtube.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [
@@ -79,6 +80,7 @@ import { YoutubeModule } from './youtube/youtube.module';
     RealtimeModule,
     PresenceModule,
     YoutubeModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService],

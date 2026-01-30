@@ -26,6 +26,6 @@ export class Room {
   @Field(() => PlaybackState, { nullable: true })
   playback?: PlaybackState;
 
-  @Field(() => [QueueItem])
-  queue!: QueueItem[];
+  @Field(() => [QueueItem], { nullable: true })
+  queue?: QueueItem[];
 }

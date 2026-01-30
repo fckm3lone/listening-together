@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { RedisService } from 'src/redis/redis.service';
+import { Injectable } from "@nestjs/common";
+import { PrismaService } from "src/prisma/prisma.service";
+import { RedisService } from "src/redis/redis.service";
 
-const ONLINE_TTL_ML = 30 * 60 * 1000; //30 минут
-const ACTIVE_ROOMS_KEY = 'lt:active_rooms';
+const ONLINE_TTL_ML = 30 * 60 * 1000; // 30 минут
+const ACTIVE_ROOMS_KEY = "lt:active_rooms";
 
 @Injectable()
 export class PresenceService {
@@ -36,9 +36,7 @@ export class PresenceService {
   async getOnlineGuestIds(code: string) {
     const now = Date.now();
     const key = this.presenceKey(code);
-    const ids = await this.redis
-      .raw()
-      .zrangebyscore(key, now - ONLINE_TTL_ML, now);
+    const ids = await this.redis.raw().zrangebyscore(key, now - ONLINE_TTL_ML, now);
     return ids as string[];
   }
 
@@ -48,10 +46,8 @@ export class PresenceService {
     await this.redis.raw().zrem(key, guestId);
 
     const online = await this.getOnlineGuestIds(code);
-    if (!online)
-      await this.redis
-        .raw()
-        .setnx(this.emptySinceKey(code), String(Date.now()));
+    if (online.length === 0)
+      await this.redis.raw().setnx(this.emptySinceKey(code), String(Date.now()));
     return online;
   }
 
@@ -74,9 +70,7 @@ export class PresenceService {
 
     const online = await this.getOnlineGuestIds(code);
     if (online.length === 0)
-      await this.redis
-        .raw()
-        .setnx(this.emptySinceKey(code), String(Date.now()));
+      await this.redis.raw().setnx(this.emptySinceKey(code), String(Date.now()));
 
     return { stale, online };
   }
@@ -88,11 +82,7 @@ export class PresenceService {
 
     const emptySinceRaw = await this.redis.get(this.emptySinceKey(code));
     if (!emptySinceRaw) {
-      await this.redis.set(
-        this.emptySinceKey(code),
-        String(Date.now()),
-        60 * 60,
-      );
+      await this.redis.set(this.emptySinceKey(code), String(Date.now()), 60 * 60);
       return { deleted: false as const };
     }
 

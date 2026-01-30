@@ -1,81 +1,117 @@
-"use client"
-import { ProfileSettings } from '@/components/ProfileSettings'
-import { SearchDropdown } from '@/components/SearchDropdown'
-import { Container } from '@/components/shared/Container'
-import { Headphones } from 'lucide-react'
-import React, { FC, useEffect, useState } from 'react'
+"use client";
+import { ProfileSettings } from "@/components/FC/ProfileSettings";
+import { SearchDropdown } from "@/components/FC/SearchDropdown";
+import { Container } from "@/components/shared/Container";
+import { RoomPocket } from "@/components/shared/RoomPocket";
+import { LeavePresenceDocument } from "@/graphql/generated";
+import { useQueueActions } from "@/hooks/useQueueActions";
 
-interface HeaderProps {
-  
-}
+import { useProfileStore } from "@/stores/profile.store";
+import { useRoomSessionStore } from "@/stores/roomSession.store";
+import { useMutation } from "@apollo/client/react";
+import { Headphones, LogOut } from "lucide-react";
+import React, { FC, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
-interface UserProfile {
-  nickname:string,
-  title: string,
-  avatar: string
-}
+interface HeaderProps {}
 
-export const Header: FC<HeaderProps> = ({  }) => {
+export const Header: FC<HeaderProps> = ({}) => {
+  const nickname = useProfileStore((state) => state.nickname);
+  const title = useProfileStore((state) => state.title);
+  const guestId = useProfileStore((state) => state.guestId);
+  const roomCode = useRoomSessionStore((state) => state.roomCode);
+  const { add, addLoading } = useQueueActions(roomCode ?? undefined);
+  const [leavePresence] = useMutation(LeavePresenceDocument);
 
-  const [profile, setProfile] = useState<UserProfile>(() => {
-    const stored = localStorage.getItem('profile');
-    if (stored) {
+  const leaveRoom = useRoomSessionStore((state) => state.leaveRoom);
+  const hydrated = useProfileStore((state) => state.hydrated);
+
+  const onLeave = async () => {
+    if (roomCode && guestId) {
       try {
-        return JSON.parse(stored);
-      } catch (e) {
-        console.error('Failed to parse profile:', e);
-      }
+        await leavePresence({ variables: { input: { code: roomCode, guestId } } });
+      } catch {}
     }
-    return {
-      nickname: 'Guest',
-      title: 'Music Lover',
-      avatar: '🎵'
-    };
-  });
+    leaveRoom();
+  };
 
-  useEffect(()=>{
-    localStorage.setItem("profile", JSON.stringify(profile))
-  }, [profile])
-
-  const handleProfileSave =(newProfile: UserProfile) => {setProfile(newProfile)}
-  
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(roomCode?.toString() ?? "");
+      toast.success("Code copied!");
+    } catch {
+      toast.error("Failed coping code");
+    }
+  };
 
   return (
-   
-   <header className="h-[10vh] bg-card/90 backdrop-blur-xl border-b border-border sticky top-0 z-20 shadow-lg shadow-primary/10 flex items-center mb-10">
-    <Container className='flex w-full items-center justify-between gap-4'>
-   {/* Logo */}
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 rounded-full bg-linear-to-br from-primary to-accent flex items-center justify-center shadow-xl shadow-primary/15">
-                <Headphones className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <div className="hidden sm:block">
-                <h1 className="text-xl font-semibold bg-linear-to-r from-primary to-accent bg-clip-text text-transparent text-shadow-md text-shadow-primary/10">
-                  Stereo Tunes
-                </h1>
-                <p className="text-xs text-muted-foreground text-shadow-sm text-shadow-primary/10">Listening Together</p>
-              </div>
-            </div>
-    {/* Search Bar */}
-            <div className="flex-1 max-w-2xl">
-              <SearchDropdown />
-            </div>
+    <header className="bg-card/80 border-border shadow-primary/10 sticky top-0 z-20 mb-10 flex h-[10vh] items-center border-b shadow-lg backdrop-blur-xl">
+      <Container className="flex w-full items-center justify-between gap-4">
+        {/* Logo */}
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="from-primary to-accent shadow-primary/15 flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br shadow-xl">
+            <Headphones className="text-primary-foreground h-5 w-5" />
+          </div>
+          <div className="hidden lg:block">
+            <h1 className="from-primary to-accent text-shadow-primary/10 bg-linear-to-r bg-clip-text text-xl font-semibold text-transparent text-shadow-md">
+              Stereo Tunes
+            </h1>
+            <p className="text-muted-foreground text-shadow-primary/10 text-xs text-shadow-sm">
+              Listening Together
+            </p>
+          </div>
 
-              {/* Profile */}
-              
-            <div className="flex items-center gap-4 shrink-0">
-              <div className="hidden md:flex items-center gap-2">
-            
-                <div className="text-right">
-                  <p className="text-sm font-medium">{profile.nickname}</p>
-                  <p className="text-xs text-muted-foreground">{profile.title}</p>
-                </div>
-              </div>
-              <ProfileSettings profile={profile} onSave={handleProfileSave} />
+          {!roomCode && (
+            <div className="block lg:hidden">
+              <h1 className="from-primary to-accent text-shadow-primary/10 bg-linear-to-r bg-clip-text text-xl font-semibold text-transparent text-shadow-md">
+                Stereo Tunes
+              </h1>
             </div>
-          
-    </Container>
-   </header>
-   
-  )
-}
+          )}
+        </div>
+        {/* Search Bar */}
+        {roomCode && (
+          <div className="flex max-w-2xl flex-1 gap-4">
+            <SearchDropdown onAddToQueue={add} addLoading={addLoading} />
+          </div>
+        )}
+
+        {/* Profile */}
+        <div className="flex shrink-0 items-center gap-4">
+          {roomCode && (
+            <div className="bg-primary/10 border-primary/10 hover:shadow-primary/30 hidden items-center gap-2 rounded-xl border px-2 py-1 opacity-50 transition-all duration-300 hover:opacity-100 hover:shadow-md/90 sm:flex">
+              <p className="text-muted-foreground text-xs">Room:</p>
+              <p
+                className="text-primary text-shadow-accent/20 cursor-pointer font-mono text-sm font-semibold hover:text-shadow-xs active:text-[0.860rem] active:text-shadow-black"
+                onClick={handleCopy}
+              >
+                {roomCode}
+              </p>
+              <button
+                onClick={(e) => {
+                  e.preventDefault;
+                  onLeave();
+                }}
+              >
+                <div className="hover:bg-primary/50 flex items-center justify-center rounded-sm p-1 duration-300">
+                  <LogOut className="h-4 w-4 text-white" />
+                </div>
+              </button>
+            </div>
+          )}
+
+          <div className="hidden items-center gap-2 lg:flex">
+            <div className="text-right">
+              <p className="text-sm font-medium">{hydrated ? nickname : ""}</p>
+              <p className="text-muted-foreground text-xs">
+                {hydrated ? title : ""}
+              </p>
+            </div>
+          </div>
+          <ProfileSettings code={roomCode} />
+        </div>
+      </Container>
+      {roomCode && <RoomPocket roomCode={roomCode} onLeave={onLeave} />}
+    </header>
+  );
+};
