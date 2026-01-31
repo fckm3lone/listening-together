@@ -1,0 +1,23 @@
+FROM node:20-alpine AS builder
+WORKDIR /repo
+
+COPY package.json package-lock.json ./
+COPY turbo.json ./
+COPY apps ./apps
+COPY packages ./packages
+
+RUN npm ci
+RUN npx turbo run build --filter=server
+RUN npm prune --omit=dev
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=builder /repo/node_modules ./node_modules
+COPY --from=builder /repo/apps/server/dist ./dist
+COPY --from=builder /repo/apps/server/prisma ./prisma
+COPY --from=builder /repo/apps/server/package.json ./package.json
+
+EXPOSE 4000
+CMD ["node", "dist/main.js"]

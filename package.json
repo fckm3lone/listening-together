@@ -5,7 +5,13 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "build:web": "turbo run build --filter=web",
+    "dev:web": "turbo run dev --filter=web",
+    "start:web": "turbo run start --filter=web",
+    "build:server": "turbo run build --filter=server",
+    "dev:server": "turbo run dev --filter=server",
+    "start:server": "turbo run start --filter=server"
   },
   "packageManager": "npm@10.8.2",
   "workspaces": [
