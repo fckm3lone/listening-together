@@ -183,7 +183,7 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
                     size="sm"
                     onClick={() => onAddToQueue(result.id)}
                     disabled={addLoading}
-                    className="bg-primary hover:bg-primary/50 rounded-lg opacity-0 transition-all group-hover:opacity-100 disabled:opacity-0 group-hover:disabled:opacity-100"
+                    className="bg-primary hover:bg-primary/50 rounded-lg transition-all group-hover:opacity-100 disabled:opacity-0 group-hover:disabled:opacity-100 xl:opacity-0"
                   >
                     <Plus className="h-4 w-4 lg:mr-1" />
                     <div className="hidden lg:block">Add</div>
