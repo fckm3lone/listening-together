@@ -301,7 +301,7 @@ export function YoutubePlayer({
 
       const posMs = Math.floor(p.getCurrentTime() * 1000);
       void onHeartbeatRef.current(posMs);
-    }, 5000);
+    }, 6000);
 
     return () => clearInterval(interval);
   }, [isHost, unlocked, playback?.isPlaying]);
