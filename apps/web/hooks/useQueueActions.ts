@@ -89,7 +89,7 @@ export const useQueueActions = (code?: string) => {
     loading: addState.loading || removeState.loading || nextState.loading,
     addLoading: addState.loading,
     removeLoading: removeState.loading,
-    nextState: nextState.loading,
+    nextState: nextState,
     error: addState.error ?? removeState.error ?? nextState.error,
   };
 };

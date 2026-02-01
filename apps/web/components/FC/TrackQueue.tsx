@@ -8,6 +8,7 @@ import { useQueueActions } from "@/hooks/useQueueActions";
 import { useProfileStore } from "@/stores/profile.store";
 import type { RoomStateQuery } from "@/graphql/generated";
 import Wave from "react-wavify";
+import toast from "react-hot-toast";
 
 type RoomGql = NonNullable<RoomStateQuery["roomState"]["room"]>;
 export type MembersByGuestId = Record<string, RoomGql["members"][number]>;
@@ -26,7 +27,7 @@ export const TrackQueue: FC<TrackQueueProps> = ({
   playbackTrackId,
 }) => {
   const guestId = useProfileStore((s) => s.guestId);
-  const { remove, removeLoading, playNext, playTrack, playTrackLoading } =
+  const { remove, removeLoading, playNext, playTrack, playTrackLoading, nextState } =
     useQueueActions(code);
   const lastPlayNextRef = useRef(0);
   const [nowPlayingVideo, setNowPlayingVideo] = useState<{
@@ -105,6 +106,10 @@ export const TrackQueue: FC<TrackQueueProps> = ({
     if (now - lastPlayNextRef.current < 300) return; // анти-даблклик
     lastPlayNextRef.current = now;
 
+    if (!isHost) {
+      toast.error("Only host can peek next track");
+      return;
+    }
     await playNext();
   };
 
@@ -264,7 +269,13 @@ export const TrackQueue: FC<TrackQueueProps> = ({
                         size="icon-sm"
                         variant="default"
                         disabled={playTrackLoading}
-                        onClick={() => playTrack(item.trackId, item.id)}
+                        onClick={() => {
+                          if (!isHost) {
+                            toast.error("Only host can peek next track");
+                            return;
+                          }
+                          playTrack(item.trackId, item.id);
+                        }}
                         className="active:bg-primary/20 group-hover: bg-transparent opacity-0 transition-all duration-200 group-hover:opacity-100 disabled:opacity-0 group-hover:disabled:opacity-100"
                         aria-label="Play this track"
                         title="Play"

@@ -1,21 +1,21 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { PrismaModule } from './prisma/prisma.module';
-import { GraphQLModule } from '@nestjs/graphql';
-import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { join } from 'path';
-import { RoomsModule } from './rooms/rooms.module';
-import { QueueModule } from './queue/queue.module';
-import { RedisModule } from './redis/redis.module';
-import { PlaybackModule } from './playback/playback.module';
-import { RealtimeModule } from './realtime/realtime.module';
-import { PresenceModule } from './presence/presence.module';
-import { ScheduleModule } from '@nestjs/schedule';
-import { PresenceService } from './presence/presence.service';
-import { PUB_SUB } from './realtime/pubsub.provider';
-import { YoutubeModule } from './youtube/youtube.module';
-import { ChatModule } from './chat/chat.module';
+import { Module } from "@nestjs/common";
+import { AppController } from "./app.controller";
+import { AppService } from "./app.service";
+import { PrismaModule } from "./prisma/prisma.module";
+import { GraphQLModule } from "@nestjs/graphql";
+import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
+import { join } from "path";
+import { RoomsModule } from "./rooms/rooms.module";
+import { QueueModule } from "./queue/queue.module";
+import { RedisModule } from "./redis/redis.module";
+import { PlaybackModule } from "./playback/playback.module";
+import { RealtimeModule } from "./realtime/realtime.module";
+import { PresenceModule } from "./presence/presence.module";
+import { ScheduleModule } from "@nestjs/schedule";
+import { PresenceService } from "./presence/presence.service";
+import { PUB_SUB } from "./realtime/pubsub.provider";
+import { YoutubeModule } from "./youtube/youtube.module";
+import { ChatModule } from "./chat/chat.module";
 
 @Module({
   imports: [
@@ -26,7 +26,7 @@ import { ChatModule } from './chat/chat.module';
       inject: [PresenceService, PUB_SUB],
       useFactory: (presence: PresenceService, pubSub: any) => ({
         subscriptions: {
-          'graphql-ws': {
+          "graphql-ws": {
             onConnect: async (ctx) => {
               const p = ctx.connectionParams as any;
               const code = p?.code;
@@ -40,7 +40,7 @@ import { ChatModule } from './chat/chat.module';
 
               const onlineGuestIds = await presence.touch(code, guestId);
 
-              await pubSub.publish('PRESENCE_UPDATED', {
+              await pubSub.publish("PRESENCE_UPDATED", {
                 presenceUpdated: { code, state: { code, onlineGuestIds } },
               });
             },
@@ -49,12 +49,9 @@ import { ChatModule } from './chat/chat.module';
               const lt = (ctx.extra as any)?.lt;
               if (!lt) return;
 
-              const onlineGuestIds = await presence.markOffline(
-                lt.code,
-                lt.guestId,
-              );
+              const onlineGuestIds = await presence.markOffline(lt.code, lt.guestId);
 
-              await pubSub.publish('PRESENCE_UPDATED', {
+              await pubSub.publish("PRESENCE_UPDATED", {
                 presenceUpdated: {
                   code: lt.code,
                   state: { code: lt.code, onlineGuestIds },
@@ -62,12 +59,9 @@ import { ChatModule } from './chat/chat.module';
               });
             },
           },
-
-          // оставь для совместимости с Playground, если ты её включал:
-          'subscriptions-transport-ws': true,
         },
 
-        autoSchemaFile: join(process.cwd(), 'apps/server/src/schema.gql'),
+        autoSchemaFile: join(process.cwd(), "apps/server/src/schema.gql"),
         playground: true,
         sortSchema: true,
       }),

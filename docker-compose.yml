@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
-      POSTGRES_DB: listening_together
+      POSTGRES_USER: hilensss
+      POSTGRES_PASSWORD: sdrshakirov9
+      POSTGRES_DB: listening
     ports:
       - "5432:5432"
     volumes:
