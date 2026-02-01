@@ -65,8 +65,8 @@ export function RoomPocket({ roomCode, onLeave, onCopy }: Props) {
           open ? "mt-2 h-full max-h-40 opacity-100" : "mt-1 max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-primary/10 border-primary/10 hover:shadow-primary/30 flex items-center gap-2 rounded-xl border px-2 py-1 opacity-50 transition-all duration-300 hover:opacity-100 hover:shadow-md/90">
-          <p className="text-muted-foreground text-xs">Room:</p>
+        <div className="bg-primary/10 border-primary/10 hover:shadow-primary/30 flex items-center gap-2 rounded-xl border px-2 py-1 opacity-100 transition-all duration-300 hover:opacity-100 hover:shadow-md/90">
+          <p className="text-muted-foreground text-sm lg:text-xs">Room:</p>
           <p
             className="text-primary text-shadow-accent/20 cursor-pointer font-mono text-sm font-semibold hover:text-shadow-xs active:text-[0.860rem] active:text-shadow-black"
             onClick={handleCopy}

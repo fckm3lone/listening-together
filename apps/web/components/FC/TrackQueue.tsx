@@ -276,7 +276,7 @@ export const TrackQueue: FC<TrackQueueProps> = ({
                           }
                           playTrack(item.trackId, item.id);
                         }}
-                        className="active:bg-primary/20 group-hover: bg-transparent opacity-0 transition-all duration-200 group-hover:opacity-100 disabled:opacity-0 group-hover:disabled:opacity-100"
+                        className="active:bg-primary/20 group-hover: bg-transparent transition-all duration-200 group-hover:opacity-100 group-hover:disabled:opacity-100 xl:opacity-0 xl:disabled:opacity-0"
                         aria-label="Play this track"
                         title="Play"
                       >
@@ -290,7 +290,7 @@ export const TrackQueue: FC<TrackQueueProps> = ({
                         variant="default"
                         disabled={removeLoading}
                         onClick={() => onRemove(item.id)}
-                        className="active:bg-primary/20 bg-transparent opacity-0 transition-all duration-200 group-hover:opacity-100 disabled:opacity-0 group-hover:disabled:opacity-100"
+                        className="active:bg-primary/20 bg-transparent transition-all duration-200 group-hover:opacity-100 group-hover:disabled:opacity-100 xl:opacity-0 xl:disabled:opacity-0"
                         aria-label="Remove from queue"
                         title="Remove"
                       >

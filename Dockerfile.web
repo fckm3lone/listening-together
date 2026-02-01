@@ -1,6 +1,15 @@
 FROM node:20-alpine AS builder
 WORKDIR /repo
 
+# Build-time public envs for Next.js (inlined into the client bundle)
+ARG NEXT_PUBLIC_API_HTTP
+ARG NEXT_PUBLIC_API_WS
+ARG NEXT_PUBLIC_DONATE_URL
+
+ENV NEXT_PUBLIC_API_HTTP=${NEXT_PUBLIC_API_HTTP}
+ENV NEXT_PUBLIC_API_WS=${NEXT_PUBLIC_API_WS}
+ENV NEXT_PUBLIC_DONATE_URL=${NEXT_PUBLIC_DONATE_URL}
+
 COPY package.json package-lock.json ./
 COPY turbo.json ./
 COPY apps ./apps
@@ -14,6 +23,15 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+
+# Optional: keep the same values at runtime (server components / logging)
+ARG NEXT_PUBLIC_API_HTTP
+ARG NEXT_PUBLIC_API_WS
+ARG NEXT_PUBLIC_DONATE_URL
+
+ENV NEXT_PUBLIC_API_HTTP=${NEXT_PUBLIC_API_HTTP}
+ENV NEXT_PUBLIC_API_WS=${NEXT_PUBLIC_API_WS}
+ENV NEXT_PUBLIC_DONATE_URL=${NEXT_PUBLIC_DONATE_URL}
 
 COPY --from=builder /repo/node_modules ./node_modules
 COPY --from=builder /repo/apps/web/.next ./.next
