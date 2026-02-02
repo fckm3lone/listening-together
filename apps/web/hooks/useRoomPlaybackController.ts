@@ -34,7 +34,6 @@ export function useRoomPlaybackController(
   const [pauseMut] = useMutation(PauseDocument);
   const [seekMut] = useMutation(SeekDocument);
   const [heartbeatMut] = useMutation(PlaybackHeartbeatDocument);
-
   const [reportTrackEndedMut] = useMutation(ReportTrackEndedDocument);
 
   const disabled = !code || !guestId;
@@ -85,8 +84,7 @@ export function useRoomPlaybackController(
         ? ({
             ...prevRoom,
             ...payload.room,
-            maxMembers:
-              payload.room.maxMembers ?? prevRoom?.maxMembers ?? 0,
+            maxMembers: payload.room.maxMembers ?? prevRoom?.maxMembers ?? 0,
           } as typeof prevRoom)
         : prevRoom;
 

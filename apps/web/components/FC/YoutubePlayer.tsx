@@ -251,8 +251,8 @@ export function YoutubePlayer({
 
       const diff = Math.abs(curPosMs - targetPosMs);
 
-      // если рассинхрон > 1.2s — ресинк
-      if (diff > 1200) {
+      // если рассинхрон > 2.5s — ресинк
+      if (diff > 2500) {
         seekingRef.current = true;
         p.seekTo(targetPosMs / 1000, true);
       }
@@ -300,11 +300,30 @@ export function YoutubePlayer({
       if (state !== 1 && state !== 3) return;
 
       const posMs = Math.floor(p.getCurrentTime() * 1000);
+
+      // Send heartbeat ONLY when host is meaningfully out of sync with server.
+      // Expected position is the server-stored position plus drift since serverTs.
+      const serverTs = playback?.serverTs;
+      const serverPosMs = playback?.positionMs ?? 0;
+      if (typeof serverTs !== "number") return;
+
+      const expectedPosMs = serverPosMs + Math.max(0, Date.now() - serverTs);
+      const diffMs = Math.abs(posMs - expectedPosMs);
+
+      // Threshold: 3.5s
+      if (diffMs < 3500) return;
+
       void onHeartbeatRef.current(posMs);
     }, 6000);
 
     return () => clearInterval(interval);
-  }, [isHost, unlocked, playback?.isPlaying]);
+  }, [
+    isHost,
+    unlocked,
+    playback?.isPlaying,
+    playback?.positionMs,
+    playback?.serverTs,
+  ]);
 
   // ---- sync seek while paused (any client) ----
   useEffect(() => {

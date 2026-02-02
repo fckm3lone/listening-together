@@ -297,6 +297,18 @@ export const YOUTUBE_SEARCH = gql`
   }
 `;
 
+export const YOUTUBE_VIDEO = gql`
+  query YoutubeVideo($id: String!) {
+    youtubeVideo(id: $id) {
+      id
+      title
+      channelTitle
+      thumbnailUrl
+      durationSec
+    }
+  }
+`;
+
 export const ADD_TO_QUEUE = gql`
   mutation AddToQueue($input: AddToQueueInput!) {
     addToQueue(input: $input) {
