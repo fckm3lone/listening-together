@@ -1,7 +1,4 @@
-import {
-  LeavePresenceDocument,
-  PresenceHeartbeatDocument,
-} from "@/graphql/generated";
+import { MarkOfflineDocument, PresenceHeartbeatDocument } from "@/graphql/generated";
 import { useProfileStore } from "@/stores/profile.store";
 import { useMutation } from "@apollo/client/react";
 import { useEffect, useMemo } from "react";
@@ -9,7 +6,7 @@ import { useEffect, useMemo } from "react";
 export const usePresenceHeartbeat = (code: string) => {
   const guestId = useProfileStore((state) => state.guestId);
   const [beat] = useMutation(PresenceHeartbeatDocument);
-  const [markOffline] = useMutation(LeavePresenceDocument);
+  const [markOffline] = useMutation(MarkOfflineDocument);
   const variables = useMemo(() => ({ input: { code, guestId } }), [code, guestId]);
 
   useEffect(() => {
@@ -51,5 +48,5 @@ export const usePresenceHeartbeat = (code: string) => {
       document.removeEventListener("visibilitychange", onVis);
       if (offlineTimeout) clearTimeout(offlineTimeout);
     };
-  }, [code, guestId, beat]);
+  }, [code, guestId, beat, markOffline, variables]);
 };

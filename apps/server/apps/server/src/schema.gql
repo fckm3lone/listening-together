@@ -57,6 +57,11 @@ input LeavePresenceInput {
   title: String!
 }
 
+input MarkOfflineInput {
+  code: String!
+  guestId: String!
+}
+
 type Moment {
   bucketMs: Int!
   topReactions: [MomentReaction!]!
@@ -75,6 +80,7 @@ type Mutation {
   createRoom(input: CreateRoomInput!): Room!
   joinRoom(input: JoinRoomInput!): Room!
   leavePresence(input: LeavePresenceInput!): PresenceState
+  markOffline(input: MarkOfflineInput!): PresenceState
   nextAndSetTrack(input: NextAndSetTrackInput!): NextAndSetTrackResult!
   pause(input: PlaybackCommandInput!): PlaybackState
   pickNextTrack(input: NextTrackInput!): NextTrack!

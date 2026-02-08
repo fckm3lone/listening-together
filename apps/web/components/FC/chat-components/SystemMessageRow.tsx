@@ -75,15 +75,41 @@ export const SystemMessageRow: FC<{
 
   if (t === "Join") {
     content = (
-      <>
-        <span className="font-medium">{nick}</span> joined the room
-      </>
+      <div className="flex items-center gap-1 py-1">
+        {meta?.avatar &&
+        meta?.avatar.startsWith &&
+        meta?.avatar.startsWith("http") ? (
+          <img
+            src={meta?.avatar}
+            alt={meta?.nickname}
+            className="mr-1 h-5 w-5 rounded-full object-cover"
+          />
+        ) : (
+          <div className="text-primary-foreground! font-medium">
+            {meta?.nickname}
+          </div>
+        )}{" "}
+        joined the room
+      </div>
     );
   } else if (t === "Leave") {
     content = (
-      <>
-        <span className="font-medium">{nick}</span> left the room
-      </>
+      <div className="flex items-center gap-1 py-1">
+        {meta?.avatar &&
+        meta?.avatar.startsWith &&
+        meta?.avatar.startsWith("http") ? (
+          <img
+            src={meta?.avatar}
+            alt={meta?.nickname}
+            className="mr-1 h-5 w-5 rounded-full object-cover"
+          />
+        ) : (
+          <div className="text-primary-foreground! font-medium">
+            {meta?.nickname}
+          </div>
+        )}{" "}
+        left the room
+      </div>
     );
   } else if (t === "Reaction") {
     const emoji = meta?.emoji ?? "✨";

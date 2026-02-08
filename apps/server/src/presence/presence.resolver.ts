@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args, Int, Subscription } from "@nestjs/graphql";
+import { Resolver, Query, Mutation, Args, Subscription } from "@nestjs/graphql";
 import { PresenceService } from "./presence.service";
 import { Inject } from "@nestjs/common";
 import { PUB_SUB } from "../realtime/pubsub.provider";
@@ -7,7 +7,9 @@ import { PresenceHeartbeatInput } from "./dto/presence-heartbeat.input";
 import { RoomDeletedEvent } from "./entities/room-deleted.entity";
 
 import { LeavePresenceInput } from "./dto/leave-presence";
+
 import { ChatService } from "src/chat/chat.service";
+import { MarkOfflineInput } from "./dto/mark-offline.input";
 
 @Resolver(() => PresenceState)
 export class PresenceResolver {
@@ -62,6 +64,23 @@ export class PresenceResolver {
     await this.pubSub.publish("CHAT_MESSAGE_ADDED", { messageAdded: leaveMsg });
 
     return { code: input.code, onlineGuestIds: state };
+  }
+
+  @Mutation(() => PresenceState, { nullable: true })
+  async markOffline(@Args("input") input: MarkOfflineInput) {
+    const onlineGuestIds = await this.presenceService.markOffline(
+      input.code,
+      input.guestId,
+    );
+
+    await this.pubSub.publish("PRESENCE_UPDATED", {
+      presenceUpdated: {
+        code: input.code,
+        state: { code: input.code, onlineGuestIds },
+      },
+    });
+
+    return { code: input.code, onlineGuestIds };
   }
 
   @Mutation(() => PresenceState, { nullable: true })

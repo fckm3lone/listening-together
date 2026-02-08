@@ -596,6 +596,15 @@ export const SEND_REACTION = gql`
   }
 `;
 
+export const MARK_OFFLINE = gql`
+  mutation MarkOffline($input: MarkOfflineInput!) {
+    markOffline(input: $input) {
+      code
+      onlineGuestIds
+    }
+  }
+`;
+
 export const REACTION_ADDED = gql`
   subscription ReactionAdded($code: String!, $trackId: String!) {
     reactionAdded(code: $code, trackId: $trackId) {
