@@ -242,8 +242,8 @@ function BestTrackRow({
   const moments = track.moments ?? [];
 
   return (
-    <div className="border-border/60 bg-card/40 rounded-2xl border p-2.5 shadow-sm backdrop-blur-md min-[450px]:p-3">
-      <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 min-[450px]:flex min-[450px]:items-center">
+    <div className="border-border/60 bg-card/40 overflow-hidden rounded-2xl border p-2.5 shadow-sm backdrop-blur-md min-[450px]:p-3">
+      <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 min-[450px]:flex min-[450px]:min-w-0 min-[450px]:items-center">
         {/* thumbnail */}
         <div className="relative shrink-0">
           {v?.thumbnailUrl ? (
@@ -261,9 +261,9 @@ function BestTrackRow({
         </div>
 
         {/* info */}
-        <div className="w-full min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
+            <div className="w-0 min-w-0 flex-1">
               <div className="truncate text-sm font-semibold">
                 {v?.title ?? "Unknown track"}
               </div>
@@ -358,8 +358,8 @@ function RecapTimeline({
   }, [top3, minGapPct]);
 
   return (
-    <div className="mt-2 min-[450px]:mt-3">
-      <div className="bg-card/50 relative h-2 overflow-visible rounded-full">
+    <div className="mt-2 w-full min-w-0 min-[450px]:mt-3">
+      <div className="bg-card/50 relative h-2 w-full max-w-full overflow-visible rounded-full">
         <div className="from-primary/20 to-accent/20 absolute inset-0 rounded-full bg-gradient-to-r" />
 
         {compact.map((m) => (

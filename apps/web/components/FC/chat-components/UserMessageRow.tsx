@@ -59,10 +59,10 @@ export const UserMessageRow: FC<{
         </div>
 
         <div
-          className={`mt-1 ${isSelf ? "items-end" : "items-start"} flex w-full flex-col`}
+          className={`mt-1 ${isSelf ? "items-end" : "items-start"} flex w-full min-w-0 flex-col`}
         >
           <p
-            className={`max-w-[85%] rounded-lg px-3 py-2 text-sm wrap-break-word ${
+            className={`max-w-[85%] rounded-lg px-3 py-2 text-sm [overflow-wrap:anywhere] break-all whitespace-pre-wrap ${
               isSelf
                 ? "bg-primary/20 text-primary-foreground rounded-tr-none"
                 : "bg-secondary/50 rounded-tl-none"

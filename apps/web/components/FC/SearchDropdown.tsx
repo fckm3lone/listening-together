@@ -82,6 +82,7 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
   };
 
   const clearSearch = () => {
+    setTermInput("");
     setQuery("");
     setOpen(false);
   };

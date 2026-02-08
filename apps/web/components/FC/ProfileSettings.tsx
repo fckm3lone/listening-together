@@ -154,7 +154,9 @@ export const ProfileSettings: FC<{ code: string | null }> = ({ code }) => {
                     setCustomAvatarInput("");
                   }}
                   className={`bg-secondary hover:bg-accent flex aspect-square items-center justify-center rounded-xl text-2xl transition-colors ${
-                    avatar === emoji && !useCustomAvatar ? "ring-primary ring-2" : ""
+                    avatarInput === emoji && !useCustomAvatar
+                      ? "ring-primary ring-2"
+                      : ""
                   }`}
                 >
                   {emoji}
