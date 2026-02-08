@@ -6,10 +6,14 @@ import { PresenceState } from "./entities/presence-state.entity";
 import { PresenceHeartbeatInput } from "./dto/presence-heartbeat.input";
 import { RoomDeletedEvent } from "./entities/room-deleted.entity";
 
+import { LeavePresenceInput } from "./dto/leave-presence";
+import { ChatService } from "src/chat/chat.service";
+
 @Resolver(() => PresenceState)
 export class PresenceResolver {
   constructor(
     private readonly presenceService: PresenceService,
+    private readonly chat: ChatService,
     @Inject(PUB_SUB) private readonly pubSub: any,
   ) {}
 
@@ -37,14 +41,27 @@ export class PresenceResolver {
   }
 
   @Mutation(() => PresenceState, { nullable: true })
-  async leavePresence(@Args("input") input: PresenceHeartbeatInput) {
-    const state = await this.presenceService.markOffline(input.code, input.guestId);
+  async leavePresence(@Args("input") input: LeavePresenceInput) {
+    const state = await this.presenceService.leaveRoom(input.code, input.guestId);
 
     await this.pubSub.publish("PRESENCE_UPDATED", {
       presenceUpdated: { code: input.code, state },
     });
 
-    return state;
+    const leaveMsg = await this.chat.addSystemMessage({
+      code: input.code,
+      type: "Leave",
+      text: "leaved the room",
+      meta: {
+        nickname: input.nickname,
+        avatar: input.avatar,
+        title: input.title ?? null,
+      },
+    });
+
+    await this.pubSub.publish("CHAT_MESSAGE_ADDED", { messageAdded: leaveMsg });
+
+    return { code: input.code, onlineGuestIds: state };
   }
 
   @Mutation(() => PresenceState, { nullable: true })

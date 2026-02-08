@@ -53,7 +53,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`bg-card/30 border-border/50 relative overflow-hidden rounded-2xl border ${className}`}
+      className={`bg-card/30 border-border/50 relative cursor-default overflow-hidden rounded-2xl border ${className}`}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"

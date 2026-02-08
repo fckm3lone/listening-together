@@ -208,6 +208,8 @@ export const CHAT_MESSAGES = gql`
       code
       guestId
       text
+      type
+      meta
       createdAt
     }
   }
@@ -220,6 +222,8 @@ export const SEND_MESSAGE = gql`
       code
       guestId
       text
+      type
+      meta
       createdAt
     }
   }
@@ -232,6 +236,8 @@ export const MESSAGE_ADDED = gql`
       code
       guestId
       text
+      type
+      meta
       createdAt
     }
   }
@@ -247,10 +253,52 @@ export const PRESENCE_HEARTBEAT = gql`
 `;
 
 export const LEAVE_PRESENCE = gql`
-  mutation LeavePresence($input: PresenceHeartbeatInput!) {
+  mutation LeavePresence($input: LeavePresenceInput!) {
     leavePresence(input: $input) {
       code
       onlineGuestIds
+    }
+  }
+`;
+
+export const PLAY_QUEUE_ITEM = gql`
+  mutation PlayQueueItem($input: PlayQueueItemInput!) {
+    playQueueItem(input: $input) {
+      playback {
+        trackId
+        isPlaying
+        positionMs
+        serverTs
+        updatedAt
+      }
+      room {
+        id
+        code
+        maxMembers
+        turnGuestId
+        members {
+          id
+          guestId
+          nickname
+          role
+          title
+          avatar
+          joinedAt
+        }
+        queue {
+          id
+          trackId
+          order
+          addedByGuestId
+          youtubeVideo {
+            id
+            title
+            channelTitle
+            thumbnailUrl
+            durationSec
+          }
+        }
+      }
     }
   }
 `;
@@ -499,6 +547,127 @@ export const REPORT_TRACK_ENDED = gql`
           }
         }
       }
+    }
+  }
+`;
+
+export const MOMENTS = gql`
+  query Moments($code: String!, $trackId: String!, $limitBuckets: Float) {
+    moments(code: $code, trackId: $trackId, limitBuckets: $limitBuckets) {
+      trackId
+      bucketMs
+      total
+      topReactions {
+        emoji
+        count
+        guestIds
+      }
+    }
+  }
+`;
+
+export const REACTIONS = gql`
+  query Reactions($code: String!, $trackId: String!, $limit: Float) {
+    reactions(code: $code, trackId: $trackId, limit: $limit) {
+      id
+      code
+      guestId
+      trackId
+      bucketMs
+      emoji
+      trackPosMs
+      createdAt
+    }
+  }
+`;
+
+export const SEND_REACTION = gql`
+  mutation SendReaction($input: SendReactionInput!) {
+    sendReaction(input: $input) {
+      id
+      code
+      guestId
+      trackId
+      emoji
+      trackPosMs
+      clientEventId
+      createdAt
+    }
+  }
+`;
+
+export const REACTION_ADDED = gql`
+  subscription ReactionAdded($code: String!, $trackId: String!) {
+    reactionAdded(code: $code, trackId: $trackId) {
+      id
+      bucketMs
+      guestId
+      trackId
+      emoji
+      clientEventId
+      trackPosMs
+    }
+  }
+`;
+
+export const ROOM_RECAP = gql`
+  query RoomRecap($code: String!, $bestTracksLimit: Int, $momentsPerTrack: Int) {
+    roomRecap(
+      code: $code
+      bestTracksLimit: $bestTracksLimit
+      momentsPerTrack: $momentsPerTrack
+    ) {
+      code
+      startedAt
+      endedAt
+      durationMs
+      totals {
+        tracksPlayed
+        messages
+        reactions
+        uniqueMembers
+      }
+      bestTracks {
+        trackId
+        reactionsCount
+        youtubeVideo {
+          id
+          title
+          channelTitle
+          thumbnailUrl
+          durationSec
+        }
+        moments {
+          trackId
+          bucketStartMs
+          count
+          topEmojis
+        }
+      }
+      topTrackAdders {
+        guestId
+        count
+      }
+      topChatters {
+        guestId
+        count
+      }
+      topReactors {
+        guestId
+        count
+      }
+    }
+  }
+`;
+
+export const PLAY_TRACK_AT = gql`
+  mutation PlayTrackAt($input: PlayTrackAtInput!) {
+    playTrackAt(input: $input) {
+      trackId
+      isPlaying
+      positionMs
+      serverTs
+      updatedAt
     }
   }
 `;

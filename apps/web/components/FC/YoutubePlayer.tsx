@@ -20,6 +20,14 @@ interface YoutubePlayerProps {
   onSeek: (posMs: number) => Promise<void>;
   onHeartbeat: (posMs: number) => Promise<void>;
   onEnded: (trackId: string) => Promise<void>;
+  onProgressMs: (ms: number) => void;
+  onDurationMs: (ms: number) => void;
+
+  /**
+   * Optional: exposes a local seek handler (ms) so parent components (timeline) can seek the player.
+   * We do immediate local seek + debounced server seek.
+   */
+  bindSeekMs?: (fn: (ms: number) => void) => void;
 }
 
 export function YoutubePlayer({
@@ -30,6 +38,9 @@ export function YoutubePlayer({
   onSeek,
   onHeartbeat,
   onEnded,
+  onProgressMs,
+  onDurationMs,
+  bindSeekMs,
 }: YoutubePlayerProps) {
   const containerId = "yt-player";
 
@@ -43,6 +54,8 @@ export function YoutubePlayer({
   const onPauseRef = useRef(onPause);
   const onHeartbeatRef = useRef(onHeartbeat);
   const onEndedRef = useRef(onEnded);
+  const onProgressMsRef = useRef(onProgressMs);
+  const onDurationMsRef = useRef(onDurationMs);
   const lastEndedRef = useRef<{ id: string; ts: number } | null>(null);
 
   const [apiReady, setApiReady] = useState(false);
@@ -53,6 +66,69 @@ export function YoutubePlayer({
   const seekingRef = useRef(false);
   const lastPolledPosMsRef = useRef<number | null>(null);
   const lastSeekSentAtRef = useRef(0);
+
+  // --- local seek (timeline) -> immediate iframe seek + debounced server seek ---
+  const seekDebounceRef = useRef<number | null>(null);
+
+  const clamp = (n: number, min: number, max: number) =>
+    Math.max(min, Math.min(max, n));
+
+  const handleSeekMs = (ms: number) => {
+    const p = playerRef.current;
+    if (!p || !readyRef.current) return;
+
+    const durSec = p.getDuration?.() ?? 0;
+    if (!durSec || durSec <= 0) return;
+
+    const durMs = Math.floor(durSec * 1000);
+    // Avoid seeking beyond the end; otherwise YouTube may instantly end the video.
+    const nextMs = clamp(Math.floor(ms), 0, Math.max(0, durMs - 250));
+
+    // Detect whether we should keep paused state.
+    const state = p.getPlayerState?.();
+    const wasPlaying = state === 1 || state === 3;
+
+    // Mark as seeking so stateChange handler doesn't interpret it as a pause signal.
+    seekingRef.current = true;
+
+    // 1) Immediate local seek (UX)
+    try {
+      p.seekTo?.(nextMs / 1000, true);
+    } catch {}
+
+    // 2) If the video was paused, keep it paused after seek.
+    if (!wasPlaying) {
+      window.setTimeout(() => {
+        try {
+          p.pauseVideo?.();
+        } catch {}
+      }, 50);
+    }
+
+    // allow stateChange again shortly
+    window.setTimeout(() => {
+      seekingRef.current = false;
+    }, 250);
+
+    // 3) Debounced server seek so others sync
+    if (seekDebounceRef.current) window.clearTimeout(seekDebounceRef.current);
+    seekDebounceRef.current = window.setTimeout(() => {
+      void onSeek(nextMs);
+    }, 180);
+  };
+
+  // Expose handleSeekMs to parent (timeline)
+  useEffect(() => {
+    if (!bindSeekMs) return;
+    bindSeekMs(handleSeekMs);
+    return () => {
+      // cleanup any pending debounce
+      if (seekDebounceRef.current) {
+        window.clearTimeout(seekDebounceRef.current);
+        seekDebounceRef.current = null;
+      }
+    };
+  }, [bindSeekMs]);
 
   useEffect(() => {
     unlockedRef.current = unlocked;
@@ -73,6 +149,14 @@ export function YoutubePlayer({
   useEffect(() => {
     onEndedRef.current = onEnded;
   }, [onEnded]);
+
+  useEffect(() => {
+    onProgressMsRef.current = onProgressMs;
+  }, [onProgressMs]);
+
+  useEffect(() => {
+    onDurationMsRef.current = onDurationMs;
+  }, [onDurationMs]);
 
   // ---- вычисляем желаемое состояние ----
   const desired = useMemo(() => {
@@ -118,6 +202,16 @@ export function YoutubePlayer({
         onReady: () => {
           readyRef.current = true;
           setPlayerReady(true);
+          try {
+            const posSec = playerRef.current?.getCurrentTime?.();
+            if (typeof posSec === "number" && isFinite(posSec)) {
+              onProgressMsRef.current?.(Math.floor(posSec * 1000));
+            }
+            const durSec = playerRef.current?.getDuration?.();
+            if (typeof durSec === "number" && isFinite(durSec) && durSec > 0) {
+              onDurationMsRef.current?.(Math.floor(durSec * 1000));
+            }
+          } catch {}
         },
 
         onStateChange: (e: any) => {
@@ -284,6 +378,34 @@ export function YoutubePlayer({
     }
   }, [desired, unlocked, playerReady]);
 
+  // ---- local progress/duration feed for UI (timeline) ----
+  useEffect(() => {
+    if (!playerReady) return;
+    const p = playerRef.current;
+    if (!p || !readyRef.current) return;
+
+    const id = window.setInterval(() => {
+      const pl = playerRef.current;
+      if (!pl || !readyRef.current) return;
+
+      try {
+        const posSec = pl.getCurrentTime?.();
+        if (typeof posSec === "number" && isFinite(posSec)) {
+          onProgressMsRef.current?.(Math.floor(posSec * 1000));
+        }
+
+        const durSec = pl.getDuration?.();
+        if (typeof durSec === "number" && isFinite(durSec) && durSec > 0) {
+          onDurationMsRef.current?.(Math.floor(durSec * 1000));
+        }
+      } catch {
+        // ignore
+      }
+    }, 250);
+
+    return () => window.clearInterval(id);
+  }, [playerReady]);
+
   // ---- heartbeat (host only) ----
   useEffect(() => {
     if (!isHost) return;
@@ -375,6 +497,15 @@ export function YoutubePlayer({
 
     return () => clearInterval(interval);
   }, [unlocked, playback?.trackId, playback?.positionMs]);
+
+  useEffect(() => {
+    return () => {
+      if (seekDebounceRef.current) {
+        window.clearTimeout(seekDebounceRef.current);
+        seekDebounceRef.current = null;
+      }
+    };
+  }, []);
 
   return (
     <div className="relative overflow-hidden rounded-2xl border bg-black">

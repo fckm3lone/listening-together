@@ -1,39 +1,29 @@
 "use client";
 import React, { FC, useEffect, useRef } from "react";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import { MessageCircleMoreIcon, Send, Smile } from "lucide-react";
-import { Input } from "../ui/input";
-import { ScrollArea, ScrollBar } from "../ui/scroll-area";
+import { Input } from "../../ui/input";
+import { ScrollArea } from "../../ui/scroll-area";
 import { useChatStore } from "@/stores/chat.store";
 import { useProfileStore } from "@/stores/profile.store";
+import { QUICK_EMOJIS } from "@/lib/constants";
+import { UserMessageRow } from "./UserMessageRow";
+import { SystemMessageRow } from "./SystemMessageRow";
 
-// Common emojis for quick access
-const QUICK_EMOJIS = [
-  "😀",
-  "😂",
-  "🤣",
-  "😊",
-  "😍",
-  "🥰",
-  "😎",
-  "🤔",
-  "👍",
-  "👎",
-  "🙌",
-  "👏",
-  "🔥",
-  "💯",
-  "❤️",
-  "💜",
-  "🎵",
-  "🎶",
-  "🎧",
-  "🎤",
-  "🎸",
-  "🎹",
-  "🥁",
-  "🎺",
-];
+// --- message helpers (backward-compatible with optimistic/local fields) ---
+type AnyMsg = any;
+
+function getMsgCreatedAt(msg: AnyMsg): Date {
+  // server: createdAt (Date or ISO), local: timestamp (number)
+  if (msg?.createdAt)
+    return msg.createdAt instanceof Date ? msg.createdAt : new Date(msg.createdAt);
+  if (typeof msg?.timestamp === "number") return new Date(msg.timestamp);
+  return new Date();
+}
+
+function isSystemType(t: string) {
+  return t !== "Member";
+}
 
 export type MemberMeta = {
   guestId: string;
@@ -84,6 +74,9 @@ export const Chat: FC<ChatProps> = ({
 
   const shouldStickToBottomRef = useRef(true);
   const didInitialScrollRef = useRef(false);
+
+  const lastTrackMsgId =
+    [...messages].reverse().find((m) => m?.type === "Track")?.id ?? null;
 
   useEffect(() => {
     const viewport = scrollAreaRef.current?.querySelector<HTMLDivElement>(
@@ -190,6 +183,11 @@ export const Chat: FC<ChatProps> = ({
     }
   }, [showEmojiPicker]);
 
+  function getMsgType(msg: any): string {
+    // server: type (e.g. 'Member' | 'Reaction' | 'Track' | 'Join' | 'Leave')
+    return (msg?.type ?? "Member").toString();
+  }
+
   const handleSend = () => {
     const now = Date.now();
     if (now - lastSendRef.current < 300) return; // анти-даблклик
@@ -222,7 +220,7 @@ export const Chat: FC<ChatProps> = ({
           <h3 className="text-lg font-medium">Chat</h3>
           <span className="text-muted-foreground text-sm">({messages.length})</span>
         </div>
-        {presence?.onlineGuestIds.length !== 0 && (
+        {(presence?.onlineGuestIds?.length ?? 0) !== 0 && (
           <div className="flex items-center gap-2">
             <div className="h-[0.55rem] w-[0.55rem] rounded-full bg-green-400 shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
             <span className="text-sm">{presence?.onlineGuestIds.length}</span>
@@ -238,95 +236,49 @@ export const Chat: FC<ChatProps> = ({
             </div>
           )}
           {messages.map((msg) => {
-            const isSelf = msg.guestId === guestId;
-            const member = membersByGuestId[msg.guestId];
+            const type = getMsgType(msg);
+            const isLatestTrack = msg.id === lastTrackMsgId;
+
+            if (isSystemType(type)) {
+              return (
+                <SystemMessageRow
+                  key={msg.id}
+                  msg={msg}
+                  membersByGuestId={membersByGuestId}
+                  isCurrentTrackMessage={isLatestTrack}
+                />
+              );
+            }
+
+            const msgGuestId = (msg?.guestId ?? "").toString();
+            const isSelf = msgGuestId !== "" && msgGuestId === guestId;
+            const member = msgGuestId ? membersByGuestId[msgGuestId] : undefined;
             const isHost = member?.role === "host";
+
             const displayName = member?.nickname ?? (isSelf ? nickname : "Guest");
             const displayTitle =
               member?.title ?? member?.role ?? (isSelf ? title : "listener");
+
             const fallbackAvatar =
               isSelf && useCustomAvatar && customAvatar
                 ? customAvatar
                 : isSelf
                   ? avatar
                   : "🎧";
+
             const displayAvatar = member?.avatar ?? fallbackAvatar;
 
             return (
-              <div
+              <UserMessageRow
                 key={msg.id}
-                className={`flex gap-3 ${isSelf ? "flex-row-reverse" : "flex-row"}`}
-              >
-                <div className="shrink-0">
-                  {displayAvatar &&
-                  displayAvatar.startsWith &&
-                  displayAvatar.startsWith("http") ? (
-                    <img
-                      src={displayAvatar}
-                      alt={displayName}
-                      className="h-10 w-10 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="bg-secondary flex h-10 w-10 items-center justify-center rounded-full text-xl">
-                      {displayAvatar}
-                    </div>
-                  )}
-                </div>
-
-                <div
-                  className={`min-w-0 flex-1 ${isSelf ? "items-end" : "items-start"} flex flex-col`}
-                >
-                  <div
-                    className={`flex ${isSelf ? "flex-row" : "flex-row-reverse"} items-baseline gap-2`}
-                  >
-                    {isHost && (
-                      <span className="bg-primary/20 text-primary rounded-full px-1.5 py-0.5 text-xs font-medium">
-                        host
-                      </span>
-                    )}
-
-                    {member && !isHost && (
-                      <span className="rounded-full bg-green-400/20 px-1.5 py-0.5 text-xs font-medium text-green-400">
-                        listener
-                      </span>
-                    )}
-
-                    <div
-                      className={`flex flex-col ${isSelf ? "items-end" : "items-start"}`}
-                    >
-                      <span className="leading-none font-medium">{displayName}</span>
-                      <span className="text-muted-foreground text-[11px]">
-                        {displayTitle}
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className={`mt-1 ${isSelf ? "items-end" : "items-start"} flex w-full flex-col`}
-                  >
-                    <p
-                      className={`max-w-[85%] rounded-lg px-3 py-2 text-sm wrap-break-word ${
-                        isSelf
-                          ? "bg-primary/20 text-primary-foreground rounded-tr-none"
-                          : "bg-secondary/50 rounded-tl-none"
-                      }`}
-                    >
-                      {msg.message}
-                    </p>
-                    <span className="text-muted-foreground mt-1 flex items-center gap-1 text-xs">
-                      {new Date(msg.timestamp).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-
-                      {msg.status === "failed" && (
-                        <span className="text-destructive text-[10px] italic">
-                          Failed
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                </div>
-              </div>
+                msg={msg}
+                isSelf={isSelf}
+                member={member}
+                displayName={displayName}
+                displayTitle={displayTitle}
+                displayAvatar={displayAvatar}
+                time={getMsgCreatedAt(msg)}
+              />
             );
           })}
         </div>
@@ -354,14 +306,14 @@ export const Chat: FC<ChatProps> = ({
           </div>
         )}
 
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           <div className="relative flex-1">
             <Input
               value={draftMessage}
               onChange={(e) => setDraftMessage(e.target.value)}
               onKeyDown={handleKeyPress}
               placeholder="Type a message..."
-              className="bg-input border-border pr-10"
+              className="bg-input border-border py-5 pr-10 md:py-0"
             />
             <Button
               type="button"
@@ -370,7 +322,7 @@ export const Chat: FC<ChatProps> = ({
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
               className="absolute top-1/2 right-1 h-8 w-8 -translate-y-1/2"
             >
-              <Smile className="h-4 w-4" />
+              <Smile className="h-5 w-5 md:h-4 md:w-4" />
             </Button>
           </div>
           <Button
@@ -378,7 +330,7 @@ export const Chat: FC<ChatProps> = ({
             className="bg-primary hover:bg-primary/90"
             disabled={!guestId}
           >
-            <Send className="h-4 w-4" />
+            <Send className="h-6 w-6 md:h-4 md:w-4" />
           </Button>
         </div>
       </div>

@@ -11,9 +11,11 @@ input AddToQueueInput {
 type ChatMessage {
   code: String!
   createdAt: DateTime!
-  guestId: String!
+  guestId: String
   id: String!
+  meta: JSON
   text: String!
+  type: String!
 }
 
 input ChatMessagesInput {
@@ -34,6 +36,11 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 """
 scalar DateTime
 
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
 input JoinRoomInput {
   avatar: String!
   code: String!
@@ -42,21 +49,45 @@ input JoinRoomInput {
   title: String
 }
 
+input LeavePresenceInput {
+  avatar: String!
+  code: String!
+  guestId: String!
+  nickname: String!
+  title: String!
+}
+
+type Moment {
+  bucketMs: Int!
+  topReactions: [MomentReaction!]!
+  total: Int!
+  trackId: String!
+}
+
+type MomentReaction {
+  count: Int!
+  emoji: String!
+  guestIds: [String!]!
+}
+
 type Mutation {
   addToQueue(input: AddToQueueInput!): Room!
   createRoom(input: CreateRoomInput!): Room!
   joinRoom(input: JoinRoomInput!): Room!
-  leavePresence(input: PresenceHeartbeatInput!): PresenceState
+  leavePresence(input: LeavePresenceInput!): PresenceState
   nextAndSetTrack(input: NextAndSetTrackInput!): NextAndSetTrackResult!
   pause(input: PlaybackCommandInput!): PlaybackState
   pickNextTrack(input: NextTrackInput!): NextTrack!
   play(input: PlaybackCommandInput!): PlaybackState
+  playQueueItem(input: PlayQueueItemInput!): PlayQueueItemResult!
+  playTrackAt(input: PlayTrackAtInput!): PlaybackState
   playbackHeartbeat(input: PlaybackHeartbeatInput!): PlaybackState
   presenceHeartbeat(input: PresenceHeartbeatInput!): PresenceState
   removeFromQueue(input: RemoveFromQueueInput!): Room!
   reportTrackEnded(input: ReportTrackEndedInput!): NextAndSetTrackResult!
   seek(input: PlaybackCommandInput!): PlaybackState
   sendMessage(input: SendMessageInput!): ChatMessage!
+  sendReaction(input: SendReactionInput!): ReactionEvent!
   setCurrentTrack(input: PlaybackCommandInput!): PlaybackState
   updateMemberProfile(input: UpdateMemberProfileInput!): Room!
 }
@@ -82,6 +113,26 @@ type NextTrack {
 input NextTrackInput {
   code: String!
   guestId: String!
+}
+
+input PlayQueueItemInput {
+  autoPlay: Boolean
+  code: String!
+  guestId: String!
+  queueItemId: String!
+}
+
+type PlayQueueItemResult {
+  playback: PlaybackState
+  room: Room
+}
+
+input PlayTrackAtInput {
+  autoPlay: Boolean
+  code: String!
+  guestId: String!
+  positionMs: Int!
+  trackId: String!
 }
 
 input PlaybackCommandInput {
@@ -118,8 +169,11 @@ type PresenceState {
 type Query {
   chatMessages(input: ChatMessagesInput!): [ChatMessage!]!
   getPlayback(code: String!): PlaybackState
+  moments(code: String!, limitBuckets: Float, trackId: String!): [Moment!]!
+  reactions(code: String!, limit: Float, trackId: String!): [ReactionEvent!]!
   room(code: String!): Room!
   roomPresence(code: String!): PresenceState!
+  roomRecap(bestTracksLimit: Int, code: String!, momentsPerTrack: Int): RoomRecap!
   roomState(code: String!): RoomState!
   youtubeSearch(limit: Int, onlyMusic: Boolean, pageToken: String, term: String!): YoutubeSearchPage!
   youtubeVideo(id: String!): YoutubeVideo
@@ -132,6 +186,44 @@ type QueueItem {
   order: Int!
   trackId: String!
   youtubeVideo: YoutubeVideo
+}
+
+type ReactionEvent {
+  bucketMs: Int
+  clientEventId: String
+  code: String
+  createdAt: DateTime
+  emoji: String!
+  guestId: String!
+  id: String!
+  trackId: String!
+  trackPosMs: Int!
+}
+
+type RecapBestTrack {
+  moments: [RecapMoment!]!
+  reactionsCount: Int!
+  trackId: String!
+  youtubeVideo: YoutubeVideo!
+}
+
+type RecapContributor {
+  count: Int!
+  guestId: String!
+}
+
+type RecapMoment {
+  bucketStartMs: Int!
+  count: Int!
+  topEmojis: [String!]!
+  trackId: String!
+}
+
+type RecapTotals {
+  messages: Int!
+  reactions: Int!
+  tracksPlayed: Int!
+  uniqueMembers: Int!
 }
 
 input RemoveFromQueueInput {
@@ -172,6 +264,18 @@ type RoomMember {
   title: String
 }
 
+type RoomRecap {
+  bestTracks: [RecapBestTrack!]!
+  code: String!
+  durationMs: Int
+  endedAt: DateTime
+  startedAt: DateTime!
+  topChatters: [RecapContributor!]!
+  topReactors: [RecapContributor!]!
+  topTrackAdders: [RecapContributor!]!
+  totals: RecapTotals!
+}
+
 type RoomState {
   playback: PlaybackState
   presence: PresenceState!
@@ -184,11 +288,21 @@ input SendMessageInput {
   text: String!
 }
 
+input SendReactionInput {
+  clientEventId: String
+  code: String!
+  emoji: String!
+  guestId: String!
+  trackId: String!
+  trackPosMs: Int!
+}
+
 type Subscription {
   messageAdded(code: String!): ChatMessage!
   playbackUpdated(code: String!): PlaybackState
   presenceUpdated(code: String!): PresenceState!
   queueUpdated(code: String!): Room!
+  reactionAdded(code: String!, trackId: String!): ReactionEvent!
   roomDeleted(code: String!): RoomDeletedEvent!
   roomUpdated(code: String!): Room!
 }

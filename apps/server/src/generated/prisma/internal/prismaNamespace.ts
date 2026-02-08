@@ -388,7 +388,9 @@ export const ModelName = {
   RoomMember: 'RoomMember',
   QueueItem: 'QueueItem',
   YoutubeVideo: 'YoutubeVideo',
-  ChatMessage: 'ChatMessage'
+  ChatMessage: 'ChatMessage',
+  ReactionEvent: 'ReactionEvent',
+  TrackPlay: 'TrackPlay'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -404,7 +406,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "room" | "roomMember" | "queueItem" | "youtubeVideo" | "chatMessage"
+    modelProps: "room" | "roomMember" | "queueItem" | "youtubeVideo" | "chatMessage" | "reactionEvent" | "trackPlay"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -778,6 +780,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReactionEvent: {
+      payload: Prisma.$ReactionEventPayload<ExtArgs>
+      fields: Prisma.ReactionEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReactionEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReactionEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>
+        }
+        findFirst: {
+          args: Prisma.ReactionEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReactionEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>
+        }
+        findMany: {
+          args: Prisma.ReactionEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>[]
+        }
+        create: {
+          args: Prisma.ReactionEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>
+        }
+        createMany: {
+          args: Prisma.ReactionEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReactionEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>[]
+        }
+        delete: {
+          args: Prisma.ReactionEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>
+        }
+        update: {
+          args: Prisma.ReactionEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReactionEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReactionEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReactionEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReactionEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReactionEventPayload>
+        }
+        aggregate: {
+          args: Prisma.ReactionEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReactionEvent>
+        }
+        groupBy: {
+          args: Prisma.ReactionEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReactionEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReactionEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReactionEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    TrackPlay: {
+      payload: Prisma.$TrackPlayPayload<ExtArgs>
+      fields: Prisma.TrackPlayFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrackPlayFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrackPlayFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>
+        }
+        findFirst: {
+          args: Prisma.TrackPlayFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrackPlayFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>
+        }
+        findMany: {
+          args: Prisma.TrackPlayFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>[]
+        }
+        create: {
+          args: Prisma.TrackPlayCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>
+        }
+        createMany: {
+          args: Prisma.TrackPlayCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrackPlayCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>[]
+        }
+        delete: {
+          args: Prisma.TrackPlayDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>
+        }
+        update: {
+          args: Prisma.TrackPlayUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrackPlayDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrackPlayUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrackPlayUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrackPlayUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackPlayPayload>
+        }
+        aggregate: {
+          args: Prisma.TrackPlayAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrackPlay>
+        }
+        groupBy: {
+          args: Prisma.TrackPlayGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrackPlayGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrackPlayCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrackPlayCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -872,10 +1022,38 @@ export const ChatMessageScalarFieldEnum = {
   roomId: 'roomId',
   guestId: 'guestId',
   text: 'text',
+  meta: 'meta',
+  type: 'type',
   createdAt: 'createdAt'
 } as const
 
 export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const ReactionEventScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  guestId: 'guestId',
+  trackId: 'trackId',
+  emoji: 'emoji',
+  trackPosMs: 'trackPosMs',
+  bucketMs: 'bucketMs',
+  createdAt: 'createdAt'
+} as const
+
+export type ReactionEventScalarFieldEnum = (typeof ReactionEventScalarFieldEnum)[keyof typeof ReactionEventScalarFieldEnum]
+
+
+export const TrackPlayScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  trackId: 'trackId',
+  addedByGuestId: 'addedByGuestId',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt'
+} as const
+
+export type TrackPlayScalarFieldEnum = (typeof TrackPlayScalarFieldEnum)[keyof typeof TrackPlayScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -884,6 +1062,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -900,6 +1086,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -947,6 +1142,34 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageType'
+ */
+export type EnumMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageType'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageType[]'
+ */
+export type ListEnumMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageType[]'>
     
 
 
@@ -1063,6 +1286,8 @@ export type GlobalOmitConfig = {
   queueItem?: Prisma.QueueItemOmit
   youtubeVideo?: Prisma.YoutubeVideoOmit
   chatMessage?: Prisma.ChatMessageOmit
+  reactionEvent?: Prisma.ReactionEventOmit
+  trackPlay?: Prisma.TrackPlayOmit
 }
 
 /* Types for Logging */

@@ -219,6 +219,8 @@ export type RoomWhereInput = {
   members?: Prisma.RoomMemberListRelationFilter
   queue?: Prisma.QueueItemListRelationFilter
   messages?: Prisma.ChatMessageListRelationFilter
+  reactionEvents?: Prisma.ReactionEventListRelationFilter
+  trackPlays?: Prisma.TrackPlayListRelationFilter
 }
 
 export type RoomOrderByWithRelationInput = {
@@ -230,6 +232,8 @@ export type RoomOrderByWithRelationInput = {
   members?: Prisma.RoomMemberOrderByRelationAggregateInput
   queue?: Prisma.QueueItemOrderByRelationAggregateInput
   messages?: Prisma.ChatMessageOrderByRelationAggregateInput
+  reactionEvents?: Prisma.ReactionEventOrderByRelationAggregateInput
+  trackPlays?: Prisma.TrackPlayOrderByRelationAggregateInput
 }
 
 export type RoomWhereUniqueInput = Prisma.AtLeast<{
@@ -244,6 +248,8 @@ export type RoomWhereUniqueInput = Prisma.AtLeast<{
   members?: Prisma.RoomMemberListRelationFilter
   queue?: Prisma.QueueItemListRelationFilter
   messages?: Prisma.ChatMessageListRelationFilter
+  reactionEvents?: Prisma.ReactionEventListRelationFilter
+  trackPlays?: Prisma.TrackPlayListRelationFilter
 }, "id" | "code">
 
 export type RoomOrderByWithAggregationInput = {
@@ -279,6 +285,8 @@ export type RoomCreateInput = {
   members?: Prisma.RoomMemberCreateNestedManyWithoutRoomInput
   queue?: Prisma.QueueItemCreateNestedManyWithoutRoomInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateInput = {
@@ -290,6 +298,8 @@ export type RoomUncheckedCreateInput = {
   members?: Prisma.RoomMemberUncheckedCreateNestedManyWithoutRoomInput
   queue?: Prisma.QueueItemUncheckedCreateNestedManyWithoutRoomInput
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUpdateInput = {
@@ -301,6 +311,8 @@ export type RoomUpdateInput = {
   members?: Prisma.RoomMemberUpdateManyWithoutRoomNestedInput
   queue?: Prisma.QueueItemUpdateManyWithoutRoomNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateInput = {
@@ -312,6 +324,8 @@ export type RoomUncheckedUpdateInput = {
   members?: Prisma.RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
   queue?: Prisma.QueueItemUncheckedUpdateManyWithoutRoomNestedInput
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomCreateManyInput = {
@@ -437,6 +451,34 @@ export type RoomUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoomUpdateToOneWithWhereWithoutMessagesInput, Prisma.RoomUpdateWithoutMessagesInput>, Prisma.RoomUncheckedUpdateWithoutMessagesInput>
 }
 
+export type RoomCreateNestedOneWithoutReactionEventsInput = {
+  create?: Prisma.XOR<Prisma.RoomCreateWithoutReactionEventsInput, Prisma.RoomUncheckedCreateWithoutReactionEventsInput>
+  connectOrCreate?: Prisma.RoomCreateOrConnectWithoutReactionEventsInput
+  connect?: Prisma.RoomWhereUniqueInput
+}
+
+export type RoomUpdateOneRequiredWithoutReactionEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.RoomCreateWithoutReactionEventsInput, Prisma.RoomUncheckedCreateWithoutReactionEventsInput>
+  connectOrCreate?: Prisma.RoomCreateOrConnectWithoutReactionEventsInput
+  upsert?: Prisma.RoomUpsertWithoutReactionEventsInput
+  connect?: Prisma.RoomWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoomUpdateToOneWithWhereWithoutReactionEventsInput, Prisma.RoomUpdateWithoutReactionEventsInput>, Prisma.RoomUncheckedUpdateWithoutReactionEventsInput>
+}
+
+export type RoomCreateNestedOneWithoutTrackPlaysInput = {
+  create?: Prisma.XOR<Prisma.RoomCreateWithoutTrackPlaysInput, Prisma.RoomUncheckedCreateWithoutTrackPlaysInput>
+  connectOrCreate?: Prisma.RoomCreateOrConnectWithoutTrackPlaysInput
+  connect?: Prisma.RoomWhereUniqueInput
+}
+
+export type RoomUpdateOneRequiredWithoutTrackPlaysNestedInput = {
+  create?: Prisma.XOR<Prisma.RoomCreateWithoutTrackPlaysInput, Prisma.RoomUncheckedCreateWithoutTrackPlaysInput>
+  connectOrCreate?: Prisma.RoomCreateOrConnectWithoutTrackPlaysInput
+  upsert?: Prisma.RoomUpsertWithoutTrackPlaysInput
+  connect?: Prisma.RoomWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoomUpdateToOneWithWhereWithoutTrackPlaysInput, Prisma.RoomUpdateWithoutTrackPlaysInput>, Prisma.RoomUncheckedUpdateWithoutTrackPlaysInput>
+}
+
 export type RoomCreateWithoutMembersInput = {
   id?: string
   code: string
@@ -445,6 +487,8 @@ export type RoomCreateWithoutMembersInput = {
   turnGuestId?: string | null
   queue?: Prisma.QueueItemCreateNestedManyWithoutRoomInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateWithoutMembersInput = {
@@ -455,6 +499,8 @@ export type RoomUncheckedCreateWithoutMembersInput = {
   turnGuestId?: string | null
   queue?: Prisma.QueueItemUncheckedCreateNestedManyWithoutRoomInput
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomCreateOrConnectWithoutMembersInput = {
@@ -481,6 +527,8 @@ export type RoomUpdateWithoutMembersInput = {
   turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   queue?: Prisma.QueueItemUpdateManyWithoutRoomNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutMembersInput = {
@@ -491,6 +539,8 @@ export type RoomUncheckedUpdateWithoutMembersInput = {
   turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   queue?: Prisma.QueueItemUncheckedUpdateManyWithoutRoomNestedInput
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomCreateWithoutQueueInput = {
@@ -501,6 +551,8 @@ export type RoomCreateWithoutQueueInput = {
   turnGuestId?: string | null
   members?: Prisma.RoomMemberCreateNestedManyWithoutRoomInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateWithoutQueueInput = {
@@ -511,6 +563,8 @@ export type RoomUncheckedCreateWithoutQueueInput = {
   turnGuestId?: string | null
   members?: Prisma.RoomMemberUncheckedCreateNestedManyWithoutRoomInput
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomCreateOrConnectWithoutQueueInput = {
@@ -537,6 +591,8 @@ export type RoomUpdateWithoutQueueInput = {
   turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.RoomMemberUpdateManyWithoutRoomNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutQueueInput = {
@@ -547,6 +603,8 @@ export type RoomUncheckedUpdateWithoutQueueInput = {
   turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomCreateWithoutMessagesInput = {
@@ -557,6 +615,8 @@ export type RoomCreateWithoutMessagesInput = {
   turnGuestId?: string | null
   members?: Prisma.RoomMemberCreateNestedManyWithoutRoomInput
   queue?: Prisma.QueueItemCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateWithoutMessagesInput = {
@@ -567,6 +627,8 @@ export type RoomUncheckedCreateWithoutMessagesInput = {
   turnGuestId?: string | null
   members?: Prisma.RoomMemberUncheckedCreateNestedManyWithoutRoomInput
   queue?: Prisma.QueueItemUncheckedCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomCreateOrConnectWithoutMessagesInput = {
@@ -593,6 +655,8 @@ export type RoomUpdateWithoutMessagesInput = {
   turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.RoomMemberUpdateManyWithoutRoomNestedInput
   queue?: Prisma.QueueItemUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutMessagesInput = {
@@ -603,6 +667,136 @@ export type RoomUncheckedUpdateWithoutMessagesInput = {
   turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
   queue?: Prisma.QueueItemUncheckedUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutRoomNestedInput
+}
+
+export type RoomCreateWithoutReactionEventsInput = {
+  id?: string
+  code: string
+  maxMembers?: number
+  createdAt?: Date | string
+  turnGuestId?: string | null
+  members?: Prisma.RoomMemberCreateNestedManyWithoutRoomInput
+  queue?: Prisma.QueueItemCreateNestedManyWithoutRoomInput
+  messages?: Prisma.ChatMessageCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutRoomInput
+}
+
+export type RoomUncheckedCreateWithoutReactionEventsInput = {
+  id?: string
+  code: string
+  maxMembers?: number
+  createdAt?: Date | string
+  turnGuestId?: string | null
+  members?: Prisma.RoomMemberUncheckedCreateNestedManyWithoutRoomInput
+  queue?: Prisma.QueueItemUncheckedCreateNestedManyWithoutRoomInput
+  messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutRoomInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutRoomInput
+}
+
+export type RoomCreateOrConnectWithoutReactionEventsInput = {
+  where: Prisma.RoomWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoomCreateWithoutReactionEventsInput, Prisma.RoomUncheckedCreateWithoutReactionEventsInput>
+}
+
+export type RoomUpsertWithoutReactionEventsInput = {
+  update: Prisma.XOR<Prisma.RoomUpdateWithoutReactionEventsInput, Prisma.RoomUncheckedUpdateWithoutReactionEventsInput>
+  create: Prisma.XOR<Prisma.RoomCreateWithoutReactionEventsInput, Prisma.RoomUncheckedCreateWithoutReactionEventsInput>
+  where?: Prisma.RoomWhereInput
+}
+
+export type RoomUpdateToOneWithWhereWithoutReactionEventsInput = {
+  where?: Prisma.RoomWhereInput
+  data: Prisma.XOR<Prisma.RoomUpdateWithoutReactionEventsInput, Prisma.RoomUncheckedUpdateWithoutReactionEventsInput>
+}
+
+export type RoomUpdateWithoutReactionEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  maxMembers?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  members?: Prisma.RoomMemberUpdateManyWithoutRoomNestedInput
+  queue?: Prisma.QueueItemUpdateManyWithoutRoomNestedInput
+  messages?: Prisma.ChatMessageUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutRoomNestedInput
+}
+
+export type RoomUncheckedUpdateWithoutReactionEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  maxMembers?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  members?: Prisma.RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
+  queue?: Prisma.QueueItemUncheckedUpdateManyWithoutRoomNestedInput
+  messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutRoomNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutRoomNestedInput
+}
+
+export type RoomCreateWithoutTrackPlaysInput = {
+  id?: string
+  code: string
+  maxMembers?: number
+  createdAt?: Date | string
+  turnGuestId?: string | null
+  members?: Prisma.RoomMemberCreateNestedManyWithoutRoomInput
+  queue?: Prisma.QueueItemCreateNestedManyWithoutRoomInput
+  messages?: Prisma.ChatMessageCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutRoomInput
+}
+
+export type RoomUncheckedCreateWithoutTrackPlaysInput = {
+  id?: string
+  code: string
+  maxMembers?: number
+  createdAt?: Date | string
+  turnGuestId?: string | null
+  members?: Prisma.RoomMemberUncheckedCreateNestedManyWithoutRoomInput
+  queue?: Prisma.QueueItemUncheckedCreateNestedManyWithoutRoomInput
+  messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutRoomInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutRoomInput
+}
+
+export type RoomCreateOrConnectWithoutTrackPlaysInput = {
+  where: Prisma.RoomWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoomCreateWithoutTrackPlaysInput, Prisma.RoomUncheckedCreateWithoutTrackPlaysInput>
+}
+
+export type RoomUpsertWithoutTrackPlaysInput = {
+  update: Prisma.XOR<Prisma.RoomUpdateWithoutTrackPlaysInput, Prisma.RoomUncheckedUpdateWithoutTrackPlaysInput>
+  create: Prisma.XOR<Prisma.RoomCreateWithoutTrackPlaysInput, Prisma.RoomUncheckedCreateWithoutTrackPlaysInput>
+  where?: Prisma.RoomWhereInput
+}
+
+export type RoomUpdateToOneWithWhereWithoutTrackPlaysInput = {
+  where?: Prisma.RoomWhereInput
+  data: Prisma.XOR<Prisma.RoomUpdateWithoutTrackPlaysInput, Prisma.RoomUncheckedUpdateWithoutTrackPlaysInput>
+}
+
+export type RoomUpdateWithoutTrackPlaysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  maxMembers?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  members?: Prisma.RoomMemberUpdateManyWithoutRoomNestedInput
+  queue?: Prisma.QueueItemUpdateManyWithoutRoomNestedInput
+  messages?: Prisma.ChatMessageUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutRoomNestedInput
+}
+
+export type RoomUncheckedUpdateWithoutTrackPlaysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  maxMembers?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  turnGuestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  members?: Prisma.RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
+  queue?: Prisma.QueueItemUncheckedUpdateManyWithoutRoomNestedInput
+  messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutRoomNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 
@@ -614,12 +808,16 @@ export type RoomCountOutputType = {
   members: number
   queue: number
   messages: number
+  reactionEvents: number
+  trackPlays: number
 }
 
 export type RoomCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | RoomCountOutputTypeCountMembersArgs
   queue?: boolean | RoomCountOutputTypeCountQueueArgs
   messages?: boolean | RoomCountOutputTypeCountMessagesArgs
+  reactionEvents?: boolean | RoomCountOutputTypeCountReactionEventsArgs
+  trackPlays?: boolean | RoomCountOutputTypeCountTrackPlaysArgs
 }
 
 /**
@@ -653,6 +851,20 @@ export type RoomCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.ChatMessageWhereInput
 }
 
+/**
+ * RoomCountOutputType without action
+ */
+export type RoomCountOutputTypeCountReactionEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReactionEventWhereInput
+}
+
+/**
+ * RoomCountOutputType without action
+ */
+export type RoomCountOutputTypeCountTrackPlaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrackPlayWhereInput
+}
+
 
 export type RoomSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -663,6 +875,8 @@ export type RoomSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   members?: boolean | Prisma.Room$membersArgs<ExtArgs>
   queue?: boolean | Prisma.Room$queueArgs<ExtArgs>
   messages?: boolean | Prisma.Room$messagesArgs<ExtArgs>
+  reactionEvents?: boolean | Prisma.Room$reactionEventsArgs<ExtArgs>
+  trackPlays?: boolean | Prisma.Room$trackPlaysArgs<ExtArgs>
   _count?: boolean | Prisma.RoomCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["room"]>
 
@@ -695,6 +909,8 @@ export type RoomInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   members?: boolean | Prisma.Room$membersArgs<ExtArgs>
   queue?: boolean | Prisma.Room$queueArgs<ExtArgs>
   messages?: boolean | Prisma.Room$messagesArgs<ExtArgs>
+  reactionEvents?: boolean | Prisma.Room$reactionEventsArgs<ExtArgs>
+  trackPlays?: boolean | Prisma.Room$trackPlaysArgs<ExtArgs>
   _count?: boolean | Prisma.RoomCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoomIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -706,6 +922,8 @@ export type $RoomPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     members: Prisma.$RoomMemberPayload<ExtArgs>[]
     queue: Prisma.$QueueItemPayload<ExtArgs>[]
     messages: Prisma.$ChatMessagePayload<ExtArgs>[]
+    reactionEvents: Prisma.$ReactionEventPayload<ExtArgs>[]
+    trackPlays: Prisma.$TrackPlayPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1110,6 +1328,8 @@ export interface Prisma__RoomClient<T, Null = never, ExtArgs extends runtime.Typ
   members<T extends Prisma.Room$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   queue<T extends Prisma.Room$queueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$queueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QueueItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.Room$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reactionEvents<T extends Prisma.Room$reactionEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$reactionEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trackPlays<T extends Prisma.Room$trackPlaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$trackPlaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackPlayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1601,6 +1821,54 @@ export type Room$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ChatMessageScalarFieldEnum | Prisma.ChatMessageScalarFieldEnum[]
+}
+
+/**
+ * Room.reactionEvents
+ */
+export type Room$reactionEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReactionEvent
+   */
+  select?: Prisma.ReactionEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReactionEvent
+   */
+  omit?: Prisma.ReactionEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReactionEventInclude<ExtArgs> | null
+  where?: Prisma.ReactionEventWhereInput
+  orderBy?: Prisma.ReactionEventOrderByWithRelationInput | Prisma.ReactionEventOrderByWithRelationInput[]
+  cursor?: Prisma.ReactionEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReactionEventScalarFieldEnum | Prisma.ReactionEventScalarFieldEnum[]
+}
+
+/**
+ * Room.trackPlays
+ */
+export type Room$trackPlaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrackPlay
+   */
+  select?: Prisma.TrackPlaySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrackPlay
+   */
+  omit?: Prisma.TrackPlayOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrackPlayInclude<ExtArgs> | null
+  where?: Prisma.TrackPlayWhereInput
+  orderBy?: Prisma.TrackPlayOrderByWithRelationInput | Prisma.TrackPlayOrderByWithRelationInput[]
+  cursor?: Prisma.TrackPlayWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrackPlayScalarFieldEnum | Prisma.TrackPlayScalarFieldEnum[]
 }
 
 /**

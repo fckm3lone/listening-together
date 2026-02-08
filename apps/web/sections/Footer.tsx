@@ -19,7 +19,11 @@ export const Footer: FC<FooterProps> = ({}) => {
         <div className="flex flex-col items-center gap-4 sm:items-start">
           <div className="flex items-center gap-2">
             <div className="shadow-primary/15 border-primary flex h-8 w-8 items-center justify-center rounded-full border shadow-lg">
-              <Headphones className="text-primary h-4 w-4" />
+              <img
+                src="/logo-primary.svg"
+                alt="Stereo Tunes Logo"
+                className="bg-primary-foreground text-primary-foreground h-5 w-5 bg-clip-text"
+              />
             </div>
             <h1 className="from-primary to-accent text-shadow-primary/10 bg-linear-to-r bg-clip-text text-xl font-semibold text-transparent text-shadow-md">
               Stereo Tunes
@@ -31,6 +35,7 @@ export const Footer: FC<FooterProps> = ({}) => {
             <span>{<Heart className="text-primary h-4 w-4" />}</span>
             by{" "}
             <Link
+              target="_blank"
               href="https://www.instagram.com/hilensss/"
               className="from-primary to-accent via-primary hover:from-primary bg-linear-to-r bg-clip-text text-transparent hover:scale-105"
             >

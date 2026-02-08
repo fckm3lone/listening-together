@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 /*---break---
   */
+/* prettier-ignore */
+@source inline("{from:,to:}{red,orange,yellow,amber,blue,cyan,purple,pink}-{400,500}/{10,15,20,25,30,40}");
 
 :root {
   --spacing: clamp(0.225rem, 0.18rem + 0.2vw, 0.25rem);
@@ -94,7 +96,7 @@
   }
 
   body {
-    @apply bg-background text-foreground transition-all duration-300;
+    @apply bg-background text-foreground max-w-screen overflow-x-hidden transition-all duration-300;
   }
 
   button {

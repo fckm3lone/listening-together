@@ -51,6 +51,22 @@ export class PresenceService {
     return online;
   }
 
+  async leaveRoom(code: string, guestId: string) {
+    const key = this.presenceKey(code);
+    await this.redis.raw().zrem(key, guestId);
+
+    const room = await this.prisma.room.findUnique({ where: { code } });
+    if (room)
+      await this.prisma.roomMember.deleteMany({
+        where: { roomId: room.id, guestId: guestId },
+      });
+
+    const online = await this.getOnlineGuestIds(code);
+    if (online.length === 0)
+      await this.redis.raw().setnx(this.emptySinceKey(code), String(Date.now()));
+    return online;
+  }
+
   // КИКНУТЬ ОФФЛАЙН ПОЛЬЗОВАТЕЛЕЙ
   async pruneInactive(code: string) {
     const now = Date.now();

@@ -233,6 +233,8 @@ export type YoutubeVideoWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"YoutubeVideo"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"YoutubeVideo"> | Date | string
   queueItems?: Prisma.QueueItemListRelationFilter
+  reactionEvents?: Prisma.ReactionEventListRelationFilter
+  trackPlays?: Prisma.TrackPlayListRelationFilter
 }
 
 export type YoutubeVideoOrderByWithRelationInput = {
@@ -244,6 +246,8 @@ export type YoutubeVideoOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   queueItems?: Prisma.QueueItemOrderByRelationAggregateInput
+  reactionEvents?: Prisma.ReactionEventOrderByRelationAggregateInput
+  trackPlays?: Prisma.TrackPlayOrderByRelationAggregateInput
 }
 
 export type YoutubeVideoWhereUniqueInput = Prisma.AtLeast<{
@@ -258,6 +262,8 @@ export type YoutubeVideoWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"YoutubeVideo"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"YoutubeVideo"> | Date | string
   queueItems?: Prisma.QueueItemListRelationFilter
+  reactionEvents?: Prisma.ReactionEventListRelationFilter
+  trackPlays?: Prisma.TrackPlayListRelationFilter
 }, "id">
 
 export type YoutubeVideoOrderByWithAggregationInput = {
@@ -297,6 +303,8 @@ export type YoutubeVideoCreateInput = {
   updatedAt?: Date | string
   createdAt?: Date | string
   queueItems?: Prisma.QueueItemCreateNestedManyWithoutYoutubeVideoInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutYoutubeVideoInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutYoutubeVideoInput
 }
 
 export type YoutubeVideoUncheckedCreateInput = {
@@ -308,6 +316,8 @@ export type YoutubeVideoUncheckedCreateInput = {
   updatedAt?: Date | string
   createdAt?: Date | string
   queueItems?: Prisma.QueueItemUncheckedCreateNestedManyWithoutYoutubeVideoInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutYoutubeVideoInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutYoutubeVideoInput
 }
 
 export type YoutubeVideoUpdateInput = {
@@ -319,6 +329,8 @@ export type YoutubeVideoUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.QueueItemUpdateManyWithoutYoutubeVideoNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutYoutubeVideoNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutYoutubeVideoNestedInput
 }
 
 export type YoutubeVideoUncheckedUpdateInput = {
@@ -330,6 +342,8 @@ export type YoutubeVideoUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.QueueItemUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutYoutubeVideoNestedInput
 }
 
 export type YoutubeVideoCreateManyInput = {
@@ -427,6 +441,34 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type YoutubeVideoCreateNestedOneWithoutReactionEventsInput = {
+  create?: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutReactionEventsInput, Prisma.YoutubeVideoUncheckedCreateWithoutReactionEventsInput>
+  connectOrCreate?: Prisma.YoutubeVideoCreateOrConnectWithoutReactionEventsInput
+  connect?: Prisma.YoutubeVideoWhereUniqueInput
+}
+
+export type YoutubeVideoUpdateOneRequiredWithoutReactionEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutReactionEventsInput, Prisma.YoutubeVideoUncheckedCreateWithoutReactionEventsInput>
+  connectOrCreate?: Prisma.YoutubeVideoCreateOrConnectWithoutReactionEventsInput
+  upsert?: Prisma.YoutubeVideoUpsertWithoutReactionEventsInput
+  connect?: Prisma.YoutubeVideoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.YoutubeVideoUpdateToOneWithWhereWithoutReactionEventsInput, Prisma.YoutubeVideoUpdateWithoutReactionEventsInput>, Prisma.YoutubeVideoUncheckedUpdateWithoutReactionEventsInput>
+}
+
+export type YoutubeVideoCreateNestedOneWithoutTrackPlaysInput = {
+  create?: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutTrackPlaysInput, Prisma.YoutubeVideoUncheckedCreateWithoutTrackPlaysInput>
+  connectOrCreate?: Prisma.YoutubeVideoCreateOrConnectWithoutTrackPlaysInput
+  connect?: Prisma.YoutubeVideoWhereUniqueInput
+}
+
+export type YoutubeVideoUpdateOneRequiredWithoutTrackPlaysNestedInput = {
+  create?: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutTrackPlaysInput, Prisma.YoutubeVideoUncheckedCreateWithoutTrackPlaysInput>
+  connectOrCreate?: Prisma.YoutubeVideoCreateOrConnectWithoutTrackPlaysInput
+  upsert?: Prisma.YoutubeVideoUpsertWithoutTrackPlaysInput
+  connect?: Prisma.YoutubeVideoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.YoutubeVideoUpdateToOneWithWhereWithoutTrackPlaysInput, Prisma.YoutubeVideoUpdateWithoutTrackPlaysInput>, Prisma.YoutubeVideoUncheckedUpdateWithoutTrackPlaysInput>
+}
+
 export type YoutubeVideoCreateWithoutQueueItemsInput = {
   id: string
   title: string
@@ -435,6 +477,8 @@ export type YoutubeVideoCreateWithoutQueueItemsInput = {
   durationSec?: number | null
   updatedAt?: Date | string
   createdAt?: Date | string
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutYoutubeVideoInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutYoutubeVideoInput
 }
 
 export type YoutubeVideoUncheckedCreateWithoutQueueItemsInput = {
@@ -445,6 +489,8 @@ export type YoutubeVideoUncheckedCreateWithoutQueueItemsInput = {
   durationSec?: number | null
   updatedAt?: Date | string
   createdAt?: Date | string
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutYoutubeVideoInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutYoutubeVideoInput
 }
 
 export type YoutubeVideoCreateOrConnectWithoutQueueItemsInput = {
@@ -471,6 +517,8 @@ export type YoutubeVideoUpdateWithoutQueueItemsInput = {
   durationSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutYoutubeVideoNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutYoutubeVideoNestedInput
 }
 
 export type YoutubeVideoUncheckedUpdateWithoutQueueItemsInput = {
@@ -481,6 +529,136 @@ export type YoutubeVideoUncheckedUpdateWithoutQueueItemsInput = {
   durationSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+}
+
+export type YoutubeVideoCreateWithoutReactionEventsInput = {
+  id: string
+  title: string
+  channelTitle: string
+  thumbnailUrl?: string | null
+  durationSec?: number | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  queueItems?: Prisma.QueueItemCreateNestedManyWithoutYoutubeVideoInput
+  trackPlays?: Prisma.TrackPlayCreateNestedManyWithoutYoutubeVideoInput
+}
+
+export type YoutubeVideoUncheckedCreateWithoutReactionEventsInput = {
+  id: string
+  title: string
+  channelTitle: string
+  thumbnailUrl?: string | null
+  durationSec?: number | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  queueItems?: Prisma.QueueItemUncheckedCreateNestedManyWithoutYoutubeVideoInput
+  trackPlays?: Prisma.TrackPlayUncheckedCreateNestedManyWithoutYoutubeVideoInput
+}
+
+export type YoutubeVideoCreateOrConnectWithoutReactionEventsInput = {
+  where: Prisma.YoutubeVideoWhereUniqueInput
+  create: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutReactionEventsInput, Prisma.YoutubeVideoUncheckedCreateWithoutReactionEventsInput>
+}
+
+export type YoutubeVideoUpsertWithoutReactionEventsInput = {
+  update: Prisma.XOR<Prisma.YoutubeVideoUpdateWithoutReactionEventsInput, Prisma.YoutubeVideoUncheckedUpdateWithoutReactionEventsInput>
+  create: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutReactionEventsInput, Prisma.YoutubeVideoUncheckedCreateWithoutReactionEventsInput>
+  where?: Prisma.YoutubeVideoWhereInput
+}
+
+export type YoutubeVideoUpdateToOneWithWhereWithoutReactionEventsInput = {
+  where?: Prisma.YoutubeVideoWhereInput
+  data: Prisma.XOR<Prisma.YoutubeVideoUpdateWithoutReactionEventsInput, Prisma.YoutubeVideoUncheckedUpdateWithoutReactionEventsInput>
+}
+
+export type YoutubeVideoUpdateWithoutReactionEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  channelTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueItems?: Prisma.QueueItemUpdateManyWithoutYoutubeVideoNestedInput
+  trackPlays?: Prisma.TrackPlayUpdateManyWithoutYoutubeVideoNestedInput
+}
+
+export type YoutubeVideoUncheckedUpdateWithoutReactionEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  channelTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueItems?: Prisma.QueueItemUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+  trackPlays?: Prisma.TrackPlayUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+}
+
+export type YoutubeVideoCreateWithoutTrackPlaysInput = {
+  id: string
+  title: string
+  channelTitle: string
+  thumbnailUrl?: string | null
+  durationSec?: number | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  queueItems?: Prisma.QueueItemCreateNestedManyWithoutYoutubeVideoInput
+  reactionEvents?: Prisma.ReactionEventCreateNestedManyWithoutYoutubeVideoInput
+}
+
+export type YoutubeVideoUncheckedCreateWithoutTrackPlaysInput = {
+  id: string
+  title: string
+  channelTitle: string
+  thumbnailUrl?: string | null
+  durationSec?: number | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  queueItems?: Prisma.QueueItemUncheckedCreateNestedManyWithoutYoutubeVideoInput
+  reactionEvents?: Prisma.ReactionEventUncheckedCreateNestedManyWithoutYoutubeVideoInput
+}
+
+export type YoutubeVideoCreateOrConnectWithoutTrackPlaysInput = {
+  where: Prisma.YoutubeVideoWhereUniqueInput
+  create: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutTrackPlaysInput, Prisma.YoutubeVideoUncheckedCreateWithoutTrackPlaysInput>
+}
+
+export type YoutubeVideoUpsertWithoutTrackPlaysInput = {
+  update: Prisma.XOR<Prisma.YoutubeVideoUpdateWithoutTrackPlaysInput, Prisma.YoutubeVideoUncheckedUpdateWithoutTrackPlaysInput>
+  create: Prisma.XOR<Prisma.YoutubeVideoCreateWithoutTrackPlaysInput, Prisma.YoutubeVideoUncheckedCreateWithoutTrackPlaysInput>
+  where?: Prisma.YoutubeVideoWhereInput
+}
+
+export type YoutubeVideoUpdateToOneWithWhereWithoutTrackPlaysInput = {
+  where?: Prisma.YoutubeVideoWhereInput
+  data: Prisma.XOR<Prisma.YoutubeVideoUpdateWithoutTrackPlaysInput, Prisma.YoutubeVideoUncheckedUpdateWithoutTrackPlaysInput>
+}
+
+export type YoutubeVideoUpdateWithoutTrackPlaysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  channelTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueItems?: Prisma.QueueItemUpdateManyWithoutYoutubeVideoNestedInput
+  reactionEvents?: Prisma.ReactionEventUpdateManyWithoutYoutubeVideoNestedInput
+}
+
+export type YoutubeVideoUncheckedUpdateWithoutTrackPlaysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  channelTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueItems?: Prisma.QueueItemUncheckedUpdateManyWithoutYoutubeVideoNestedInput
+  reactionEvents?: Prisma.ReactionEventUncheckedUpdateManyWithoutYoutubeVideoNestedInput
 }
 
 
@@ -490,10 +668,14 @@ export type YoutubeVideoUncheckedUpdateWithoutQueueItemsInput = {
 
 export type YoutubeVideoCountOutputType = {
   queueItems: number
+  reactionEvents: number
+  trackPlays: number
 }
 
 export type YoutubeVideoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   queueItems?: boolean | YoutubeVideoCountOutputTypeCountQueueItemsArgs
+  reactionEvents?: boolean | YoutubeVideoCountOutputTypeCountReactionEventsArgs
+  trackPlays?: boolean | YoutubeVideoCountOutputTypeCountTrackPlaysArgs
 }
 
 /**
@@ -513,6 +695,20 @@ export type YoutubeVideoCountOutputTypeCountQueueItemsArgs<ExtArgs extends runti
   where?: Prisma.QueueItemWhereInput
 }
 
+/**
+ * YoutubeVideoCountOutputType without action
+ */
+export type YoutubeVideoCountOutputTypeCountReactionEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReactionEventWhereInput
+}
+
+/**
+ * YoutubeVideoCountOutputType without action
+ */
+export type YoutubeVideoCountOutputTypeCountTrackPlaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrackPlayWhereInput
+}
+
 
 export type YoutubeVideoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -523,6 +719,8 @@ export type YoutubeVideoSelect<ExtArgs extends runtime.Types.Extensions.Internal
   updatedAt?: boolean
   createdAt?: boolean
   queueItems?: boolean | Prisma.YoutubeVideo$queueItemsArgs<ExtArgs>
+  reactionEvents?: boolean | Prisma.YoutubeVideo$reactionEventsArgs<ExtArgs>
+  trackPlays?: boolean | Prisma.YoutubeVideo$trackPlaysArgs<ExtArgs>
   _count?: boolean | Prisma.YoutubeVideoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["youtubeVideo"]>
 
@@ -559,6 +757,8 @@ export type YoutubeVideoSelectScalar = {
 export type YoutubeVideoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "channelTitle" | "thumbnailUrl" | "durationSec" | "updatedAt" | "createdAt", ExtArgs["result"]["youtubeVideo"]>
 export type YoutubeVideoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   queueItems?: boolean | Prisma.YoutubeVideo$queueItemsArgs<ExtArgs>
+  reactionEvents?: boolean | Prisma.YoutubeVideo$reactionEventsArgs<ExtArgs>
+  trackPlays?: boolean | Prisma.YoutubeVideo$trackPlaysArgs<ExtArgs>
   _count?: boolean | Prisma.YoutubeVideoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type YoutubeVideoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -568,6 +768,8 @@ export type $YoutubeVideoPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "YoutubeVideo"
   objects: {
     queueItems: Prisma.$QueueItemPayload<ExtArgs>[]
+    reactionEvents: Prisma.$ReactionEventPayload<ExtArgs>[]
+    trackPlays: Prisma.$TrackPlayPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -972,6 +1174,8 @@ readonly fields: YoutubeVideoFieldRefs;
 export interface Prisma__YoutubeVideoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   queueItems<T extends Prisma.YoutubeVideo$queueItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.YoutubeVideo$queueItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QueueItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reactionEvents<T extends Prisma.YoutubeVideo$reactionEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.YoutubeVideo$reactionEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trackPlays<T extends Prisma.YoutubeVideo$trackPlaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.YoutubeVideo$trackPlaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackPlayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1417,6 +1621,54 @@ export type YoutubeVideo$queueItemsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.QueueItemScalarFieldEnum | Prisma.QueueItemScalarFieldEnum[]
+}
+
+/**
+ * YoutubeVideo.reactionEvents
+ */
+export type YoutubeVideo$reactionEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReactionEvent
+   */
+  select?: Prisma.ReactionEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReactionEvent
+   */
+  omit?: Prisma.ReactionEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReactionEventInclude<ExtArgs> | null
+  where?: Prisma.ReactionEventWhereInput
+  orderBy?: Prisma.ReactionEventOrderByWithRelationInput | Prisma.ReactionEventOrderByWithRelationInput[]
+  cursor?: Prisma.ReactionEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReactionEventScalarFieldEnum | Prisma.ReactionEventScalarFieldEnum[]
+}
+
+/**
+ * YoutubeVideo.trackPlays
+ */
+export type YoutubeVideo$trackPlaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrackPlay
+   */
+  select?: Prisma.TrackPlaySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrackPlay
+   */
+  omit?: Prisma.TrackPlayOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrackPlayInclude<ExtArgs> | null
+  where?: Prisma.TrackPlayWhereInput
+  orderBy?: Prisma.TrackPlayOrderByWithRelationInput | Prisma.TrackPlayOrderByWithRelationInput[]
+  cursor?: Prisma.TrackPlayWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrackPlayScalarFieldEnum | Prisma.TrackPlayScalarFieldEnum[]
 }
 
 /**

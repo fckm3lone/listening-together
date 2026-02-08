@@ -3,11 +3,13 @@ import { useProfileStore } from "./profile.store";
 
 export interface ChatMessage {
   id: string;
-  guestId: string;
+  guestId?: string | null;
   message: string;
+  type: "Member" | "Reaction" | "Track" | "Join" | "Create" | "Leave";
+  meta?: any;
   timestamp: number;
   status?: "pending" | "sent" | "failed";
-  serverCreatedAt?: string;
+  createdAt?: string;
 }
 
 interface ChatState {
@@ -55,11 +57,32 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }),
   upsertMessage: (msg) =>
     set((state) => {
-      const idx = state.messages.findIndex((m) => m.id === msg.id);
-      if (idx === -1) return { messages: [...state.messages, msg] };
+      // normalize legacy field name
+      const normalized: ChatMessage = {
+        ...msg,
+        createdAt:
+          (msg as any).createdAt ?? (msg as any).serverCreatedAt ?? msg.createdAt,
+      };
+
+      const idx = state.messages.findIndex((m) => m.id === normalized.id);
+      if (idx === -1) {
+        console.log("[incoming chat msg]", normalized);
+        return { messages: [...state.messages, normalized] };
+      }
+
+      const prev = state.messages[idx];
+
+      // merge without overwriting existing fields with undefined
+      const merged: ChatMessage = {
+        ...prev,
+        ...Object.fromEntries(
+          Object.entries(normalized).filter(([, v]) => v !== undefined),
+        ),
+      };
 
       const next = state.messages.slice();
-      next[idx] = { ...next[idx], ...msg };
+      next[idx] = merged;
+      console.log("[incoming chat msg]", merged);
       return { messages: next };
     }),
   markMessageSent: (tempId, real) =>
@@ -74,7 +97,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
       }
 
       const next = cleaned.slice();
-      next[idx] = real; // заменить temp на real в той же позиции
+      next[idx] = {
+        ...real,
+        createdAt:
+          (real as any).createdAt ?? (real as any).serverCreatedAt ?? real.createdAt,
+        status: "sent",
+      } as ChatMessage; // заменить temp на real в той же позиции
       return { messages: next };
     }),
   markMessageFailed: (tempId) =>
@@ -103,8 +131,10 @@ export const useChatStore = create<ChatState>((set, get) => ({
     const msg: ChatMessage = {
       id: tempId,
       guestId,
+      type: "Member",
       message: trimmed,
       timestamp: Date.now(),
+      createdAt: new Date().toISOString(),
       status: "pending",
     };
 

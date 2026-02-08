@@ -42,3 +42,13 @@ export type YoutubeVideo = Prisma.YoutubeVideoModel
  * 
  */
 export type ChatMessage = Prisma.ChatMessageModel
+/**
+ * Model ReactionEvent
+ * 
+ */
+export type ReactionEvent = Prisma.ReactionEventModel
+/**
+ * Model TrackPlay
+ * 
+ */
+export type TrackPlay = Prisma.TrackPlayModel

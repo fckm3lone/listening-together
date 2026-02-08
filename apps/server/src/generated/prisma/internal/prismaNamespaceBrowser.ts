@@ -55,7 +55,9 @@ export const ModelName = {
   RoomMember: 'RoomMember',
   QueueItem: 'QueueItem',
   YoutubeVideo: 'YoutubeVideo',
-  ChatMessage: 'ChatMessage'
+  ChatMessage: 'ChatMessage',
+  ReactionEvent: 'ReactionEvent',
+  TrackPlay: 'TrackPlay'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -129,10 +131,38 @@ export const ChatMessageScalarFieldEnum = {
   roomId: 'roomId',
   guestId: 'guestId',
   text: 'text',
+  meta: 'meta',
+  type: 'type',
   createdAt: 'createdAt'
 } as const
 
 export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const ReactionEventScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  guestId: 'guestId',
+  trackId: 'trackId',
+  emoji: 'emoji',
+  trackPosMs: 'trackPosMs',
+  bucketMs: 'bucketMs',
+  createdAt: 'createdAt'
+} as const
+
+export type ReactionEventScalarFieldEnum = (typeof ReactionEventScalarFieldEnum)[keyof typeof ReactionEventScalarFieldEnum]
+
+
+export const TrackPlayScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  trackId: 'trackId',
+  addedByGuestId: 'addedByGuestId',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt'
+} as const
+
+export type TrackPlayScalarFieldEnum = (typeof TrackPlayScalarFieldEnum)[keyof typeof TrackPlayScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -141,6 +171,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: 'DbNull',
+  JsonNull: 'JsonNull'
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -157,4 +195,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: 'DbNull',
+  JsonNull: 'JsonNull',
+  AnyNull: 'AnyNull'
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

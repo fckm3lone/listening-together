@@ -23,9 +23,11 @@ model Room {
 
   turnGuestId String?
 
-  members  RoomMember[]
-  queue    QueueItem[]
-  messages ChatMessage[]
+  members        RoomMember[]
+  queue          QueueItem[]
+  messages       ChatMessage[]
+  reactionEvents ReactionEvent[]
+  trackPlays     TrackPlay[]
 }
 
 model RoomMember {
@@ -71,17 +73,66 @@ model YoutubeVideo {
   updatedAt DateTime @updatedAt
   createdAt DateTime @default(now())
 
-  queueItems QueueItem[]
+  queueItems     QueueItem[]
+  reactionEvents ReactionEvent[]
+  trackPlays     TrackPlay[]
 }
 
 model ChatMessage {
-  id        String   @id @default(cuid())
+  id        String      @id @default(cuid())
   roomId    String
-  guestId   String
+  guestId   String?
   text      String
-  createdAt DateTime @default(now())
+  meta      Json?
+  type      MessageType @default(Member)
+  createdAt DateTime    @default(now())
 
   room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
 
   @@index([roomId, createdAt])
+}
+
+model ReactionEvent {
+  id     String @id @default(cuid())
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  guestId      String
+  trackId      String
+  youtubeVideo YoutubeVideo @relation(fields: [trackId], references: [id], onDelete: Restrict)
+  emoji        String
+  trackPosMs   Int
+  bucketMs     Int
+  createdAt    DateTime     @default(now())
+
+  @@index([roomId, guestId, createdAt])
+  @@index([roomId, trackId, createdAt])
+  @@index([roomId, trackId, trackPosMs])
+  @@index([roomId, trackId, bucketMs])
+}
+
+model TrackPlay {
+  id String @id @default(cuid())
+
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  trackId      String
+  youtubeVideo YoutubeVideo @relation(fields: [trackId], references: [id], onDelete: Restrict)
+
+  addedByGuestId String?
+  startedAt      DateTime  @default(now())
+  endedAt        DateTime?
+
+  @@index([roomId, trackId])
+  @@index([roomId, startedAt])
+}
+
+enum MessageType {
+  Member
+  Reaction
+  Track
+  Join
+  Leave
+  Create
 }

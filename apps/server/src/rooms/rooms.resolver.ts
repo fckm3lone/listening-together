@@ -18,11 +18,13 @@ import Commander from "ioredis/built/utils/Commander";
 import { Inject } from "@nestjs/common";
 import { PUB_SUB } from "src/realtime/pubsub.provider";
 import { UpdateMemberProfileInput } from "./dto/update-member-profile.input";
+import { ChatService } from "src/chat/chat.service";
 
 @Resolver(() => Room)
 export class RoomsResolver {
   constructor(
     private readonly rooms: RoomsService,
+    private readonly chat: ChatService,
     private readonly playbackService: PlaybackService,
     @Inject(PUB_SUB) private readonly pubSub: any,
   ) {}
@@ -69,18 +71,20 @@ export class RoomsResolver {
   }
 
   @Mutation(() => Room)
-  createRoom(@Args("input") input: CreateRoomInput) {
-    return this.rooms.createRoom(
+  async createRoom(@Args("input") input: CreateRoomInput) {
+    const room = await this.rooms.createRoom(
       input.guestId,
       input.nickname,
       input.avatar,
       input.title,
     );
+
+    return room;
   }
 
   @Mutation(() => Room)
   async joinRoom(@Args("input") input: JoinRoomInput) {
-    const room = await this.rooms.joinRoom(
+    const result = await this.rooms.joinRoom(
       input.code,
       input.guestId,
       input.nickname,
@@ -88,11 +92,26 @@ export class RoomsResolver {
       input.title,
     );
 
+    if (!result.already) {
+      const joinMsg = await this.chat.addSystemMessage({
+        code: input.code,
+        type: "Join",
+        text: "joined the room",
+        meta: {
+          nickname: input.nickname,
+          avatar: input.avatar,
+          title: input.title ?? null,
+        },
+      });
+
+      await this.pubSub.publish("CHAT_MESSAGE_ADDED", { messageAdded: joinMsg });
+    }
+
     await this.pubSub.publish("ROOM_UPDATED", {
-      roomUpdated: { code: input.code, room },
+      roomUpdated: { code: input.code, room: result.room },
     });
 
-    return room;
+    return result.room;
   }
 
   @Query(() => Room)

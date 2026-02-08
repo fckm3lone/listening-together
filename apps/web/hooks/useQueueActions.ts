@@ -1,6 +1,7 @@
 import {
   AddToQueueDocument,
   NextAndSetTrackDocument,
+  PlayQueueItemDocument,
   RemoveFromQueueDocument,
   SetCurrentTrackDocument,
   type RoomStateQueryVariables,
@@ -16,7 +17,7 @@ export const useQueueActions = (code?: string) => {
   const [addToQueueMut, addState] = useMutation(AddToQueueDocument);
   const [removeFromQueueMut, removeState] = useMutation(RemoveFromQueueDocument);
   const [nextAndSetTrackMut, nextState] = useMutation(NextAndSetTrackDocument);
-  const [setCurrentTrackMut, setTrackSatte] = useMutation(SetCurrentTrackDocument);
+  const [playQueueItemMut, playItemState] = useMutation(PlayQueueItemDocument);
 
   const disabled = !code || !guestId;
 
@@ -38,24 +39,14 @@ export const useQueueActions = (code?: string) => {
     });
   };
 
-  const playTrack = async (
-    trackId: string,
-    queueItemId?: string,
-    positionMs = 0,
-  ) => {
+  const playTrack = async (queueItemId?: string) => {
     if (disabled) return;
-    await setCurrentTrackMut({
+    if (!queueItemId) return;
+    await playQueueItemMut({
       variables: {
-        input: { code, guestId, trackId, positionMs },
+        input: { code, guestId, queueItemId },
       },
     });
-    if (queueItemId) {
-      await removeFromQueueMut({
-        variables: {
-          input: { code, guestId, queueItemId },
-        },
-      });
-    }
   };
 
   const playNext = async (autoPlay = true) => {
@@ -85,7 +76,7 @@ export const useQueueActions = (code?: string) => {
     remove,
     playNext,
     playTrack,
-    playTrackLoading: setTrackSatte.loading,
+    playTrackLoading: playItemState.loading,
     loading: addState.loading || removeState.loading || nextState.loading,
     addLoading: addState.loading,
     removeLoading: removeState.loading,

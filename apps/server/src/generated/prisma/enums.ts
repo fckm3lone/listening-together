@@ -9,7 +9,13 @@
 * 🟢 You can import this file directly.
 */
 
+export const MessageType = {
+  Member: 'Member',
+  Reaction: 'Reaction',
+  Track: 'Track',
+  Join: 'Join',
+  Leave: 'Leave',
+  Create: 'Create'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type MessageType = (typeof MessageType)[keyof typeof MessageType]

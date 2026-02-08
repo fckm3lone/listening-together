@@ -66,15 +66,20 @@ export function useRoomChat(code: string) {
   useEffect(() => {
     const list = q.data?.chatMessages ?? [];
     if (!list.length) return;
+    if (list.length) {
+      console.log("[chat query first item]", list[0].id, list[0].createdAt);
+    }
 
     for (const m of list) {
       upsertMessage({
         id: m.id,
         guestId: m.guestId,
         message: m.text,
+        type: m.type as any,
+        meta: m.meta ?? undefined,
         timestamp: new Date(m.createdAt as any).getTime(),
         status: "sent",
-        serverCreatedAt: String(m.createdAt),
+        createdAt: String(m.createdAt),
       });
     }
   }, [q.data?.chatMessages, upsertMessage]);
@@ -85,16 +90,19 @@ export function useRoomChat(code: string) {
     skip: !code,
     onData: ({ data }) => {
       const m = data.data?.messageAdded;
-      console.log("SUB messageAdded", m?.id, m?.text);
+      console.log("SUB messageAdded", m?.id, m?.text, m?.createdAt);
+
       if (!m) return;
 
       upsertMessage({
         id: m.id,
         guestId: m.guestId,
         message: m.text,
+        type: m.type as any,
+        meta: m.meta ?? undefined,
         timestamp: new Date(m.createdAt as any).getTime(),
         status: "sent",
-        serverCreatedAt: String(m.createdAt),
+        createdAt: String(m.createdAt),
       });
 
       console.log("store len", useChatStore.getState().messages.length);
@@ -136,9 +144,11 @@ export function useRoomChat(code: string) {
         id: m.id,
         guestId: m.guestId,
         message: m.text,
+        type: m.type as any,
+        meta: m.meta ?? undefined,
         timestamp: new Date(m.createdAt as any).getTime(),
         status: "sent",
-        serverCreatedAt: String(m.createdAt),
+        createdAt: String(m.createdAt),
       });
     } catch (e) {
       markMessageFailed(tempId);
@@ -174,9 +184,11 @@ export function useRoomChat(code: string) {
         id: m.id,
         guestId: m.guestId,
         message: m.text,
+        type: m.type as any,
+        meta: m.meta ?? undefined,
         timestamp: new Date(m.createdAt as any).getTime(),
         status: "sent" as const,
-        serverCreatedAt: String(m.createdAt),
+        createdAt: String(m.createdAt),
       }));
 
       prependMessages(mapped);

@@ -30,7 +30,7 @@ import {
 } from "@/lib/room-session/room-errors";
 import { updateRoomStateCache } from "@/lib/room-session/room-cache";
 
-export function useRoomSession(code: string) {
+export function useRoomSession(code?: string) {
   const client = useApolloClient();
 
   const leaveRoom = useRoomSessionStore((s) => s.leaveRoom);
@@ -43,7 +43,12 @@ export function useRoomSession(code: string) {
   const avatar = useProfileStore((s) => s.avatar);
   const title = useProfileStore((s) => s.title);
 
-  const variables = useMemo<RoomStateQueryVariables>(() => ({ code }), [code]);
+  const variables = useMemo<RoomStateQueryVariables>(
+    () => ({ code: code ?? "" }),
+    [code],
+  );
+
+  const codeVar = code ?? "";
 
   const q = useQuery(RoomStateDocument, {
     variables,
@@ -53,12 +58,15 @@ export function useRoomSession(code: string) {
 
   const [joinRoom, joinState] = useMutation(JoinRoomDocument);
 
-  const joinedOnceRef = useRef(false);
+  const joinedCodeRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!code) return;
-    if (joinedOnceRef.current) return;
-    joinedOnceRef.current = true;
+
+    // run once per room code
+    if (joinedCodeRef.current === code) return;
+    joinedCodeRef.current = code;
+
     clearError();
     ensureGuestId();
     localStorage.setItem("roomCode", code);
@@ -74,7 +82,18 @@ export function useRoomSession(code: string) {
       });
       leaveRoom();
     });
-  }, [code]);
+  }, [
+    code,
+    joinRoom,
+    guestId,
+    nickname,
+    avatar,
+    title,
+    ensureGuestId,
+    clearError,
+    setError,
+    leaveRoom,
+  ]);
 
   // ---- subscriptions -> patch ROOM_STATE cache ----
 
@@ -98,7 +117,8 @@ export function useRoomSession(code: string) {
   }
 
   useSubscription(PlaybackUpdatedDocument, {
-    variables: { code },
+    variables: { code: codeVar },
+    skip: !code,
     onData: ({ data }) => {
       const state = data.data?.playbackUpdated;
       if (!state) return;
@@ -111,7 +131,8 @@ export function useRoomSession(code: string) {
   });
 
   useSubscription(PresenceUpdatedDocument, {
-    variables: { code },
+    variables: { code: codeVar },
+    skip: !code,
     onData: ({ data }) => {
       const p = data.data?.presenceUpdated;
       if (!p) return;
@@ -130,7 +151,7 @@ export function useRoomSession(code: string) {
   });
 
   useSubscription(RoomUpdatedDocument, {
-    variables: { code },
+    variables: { code: codeVar },
     skip: !code,
     onData: ({ data }) => {
       const patch = data.data?.roomUpdated;
@@ -178,7 +199,8 @@ export function useRoomSession(code: string) {
   });
 
   useSubscription(QueueUpdatedDocument, {
-    variables: { code },
+    variables: { code: codeVar },
+    skip: !code,
     onData: ({ data }) => {
       const payload = data.data?.queueUpdated;
       if (!payload) return;
@@ -204,7 +226,8 @@ export function useRoomSession(code: string) {
   });
 
   useSubscription(RoomDeletedDocument, {
-    variables: { code },
+    variables: { code: codeVar },
+    skip: !code,
     onData: ({ data }) => {
       const ev = data.data?.roomDeleted;
       if (!ev) return;

@@ -10,11 +10,15 @@ import { PUB_SUB } from "../realtime/pubsub.provider";
 import { NextAndSetTrackResult } from "./entities/next-and-set-track.entity";
 import { NextAndSetTrackInput } from "./dto/next-and-set-track.input";
 import { ReportTrackEndedInput } from "./dto/report-track-ended.input";
+import { PlayQueueItemResult } from "./entities/play-queue-item.entity";
+import { PlayQueueItemInput } from "./dto/play-queue-item.input";
+import { ChatService } from "src/chat/chat.service";
 
 @Resolver()
 export class QueueResolver {
   constructor(
     private readonly queue: QueueService,
+    private readonly chat: ChatService,
     @Inject(PUB_SUB) private readonly pubSub: any,
   ) {}
 
@@ -55,13 +59,70 @@ export class QueueResolver {
         },
       });
 
-    if (result.playback)
+    if (result.playback) {
       await this.pubSub.publish("PLAYBACK_UPDATED", {
         playbackUpdated: {
           code: input.code,
           state: result.playback,
         },
       });
+
+      const video = result.video;
+
+      const trackMsg = await this.chat.addSystemMessage({
+        code: input.code,
+        type: "Track",
+        text: "Playing track",
+        meta: {
+          trackId: result.playback.trackId,
+          title: video?.title ?? null,
+          channelTitle: video?.channelTitle ?? null,
+          thumbnailUrl: video?.thumbnailUrl ?? null,
+        },
+      });
+
+      await this.pubSub.publish("CHAT_MESSAGE_ADDED", { messageAdded: trackMsg });
+    }
+
+    return result;
+  }
+
+  @Mutation(() => PlayQueueItemResult)
+  async playQueueItem(@Args("input") input: PlayQueueItemInput) {
+    const result = await this.queue.playQueueItem(
+      input.code,
+      input.guestId,
+      input.queueItemId,
+      input.autoPlay,
+    );
+
+    if (result.room) {
+      await this.pubSub.publish("QUEUE_UPDATED", {
+        queueUpdated: { code: input.code, room: result.room },
+      });
+    }
+
+    if (result.playback) {
+      await this.pubSub.publish("PLAYBACK_UPDATED", {
+        playbackUpdated: { code: input.code, state: result.playback },
+      });
+
+      const video = result.video;
+
+      const trackMsg = await this.chat.addSystemMessage({
+        code: input.code,
+        type: "Track",
+        text: "Playing track",
+        meta: {
+          trackId: result.playback.trackId,
+          title: video?.title ?? null,
+          channelTitle: video?.channelTitle ?? null,
+          thumbnailUrl: video?.thumbnailUrl ?? null,
+        },
+      });
+
+      await this.pubSub.publish("CHAT_MESSAGE_ADDED", { messageAdded: trackMsg });
+    }
 
     return result;
   }
@@ -120,10 +181,26 @@ export class QueueResolver {
         queueUpdated: { code: input.code, room: result.room },
       });
 
-    if (result.playback)
+    if (result.playback) {
       await this.pubSub.publish("PLAYBACK_UPDATED", {
         playbackUpdated: { code: input.code, state: result.playback },
       });
+
+      const video = result.video;
+      const trackMsg = await this.chat.addSystemMessage({
+        code: input.code,
+        type: "Track",
+        text: "Playing track",
+        meta: {
+          trackId: result.playback.trackId,
+          title: video?.title ?? null,
+          channelTitle: video?.channelTitle ?? null,
+          thumbnailUrl: video?.thumbnailUrl ?? null,
+        },
+      });
+
+      await this.pubSub.publish("CHAT_MESSAGE_ADDED", { messageAdded: trackMsg });
+    }
 
     return result;
   }

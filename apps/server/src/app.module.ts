@@ -16,6 +16,8 @@ import { PresenceService } from "./presence/presence.service";
 import { PUB_SUB } from "./realtime/pubsub.provider";
 import { YoutubeModule } from "./youtube/youtube.module";
 import { ChatModule } from "./chat/chat.module";
+import { ReactionsModule } from "./reactions/reactions.module";
+import { RecapModule } from "./recap/recap.module";
 
 @Module({
   imports: [
@@ -59,6 +61,7 @@ import { ChatModule } from "./chat/chat.module";
               });
             },
           },
+          "subscriptions-transport-ws": true,
         },
 
         autoSchemaFile: join(process.cwd(), "apps/server/src/schema.gql"),
@@ -75,6 +78,8 @@ import { ChatModule } from "./chat/chat.module";
     PresenceModule,
     YoutubeModule,
     ChatModule,
+    ReactionsModule,
+    RecapModule,
   ],
   controllers: [AppController],
   providers: [AppService],

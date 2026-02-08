@@ -20,11 +20,23 @@ import {
 import toast from "react-hot-toast";
 import { motion } from "motion/react";
 
-import { ArrowRight, Headphones, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  AudioLines,
+  ExternalLink,
+  Flame,
+  Headphones,
+  HeadphonesIcon,
+  MessageCircleMore,
+  Plus,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import GradientText from "@/components/decor/GradientText";
 import SpotlightCard from "@/components/decor/SpotlightCard";
+import { Badge } from "@/components/ui/badge";
+import { UpdateModal } from "@/components/modals/UpdateModal";
 
 function normalizeCode(v: string) {
   return v.trim().toUpperCase();
@@ -46,6 +58,7 @@ export const RoomStart: FC = () => {
   const title = useProfileStore((s) => s.title);
 
   const [showJoinInput, setShowJoinInput] = useState(false);
+  const [updateOpen, setUpdateOpen] = useState(false);
 
   const [createRoom, createState] = useMutation<
     CreateRoomMutation,
@@ -136,7 +149,11 @@ export const RoomStart: FC = () => {
           className="mb-8 flex justify-center"
         >
           <div className="from-primary to-accent shadow-primary/30 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br shadow-2xl">
-            <Headphones className="text-primary-foreground h-12 w-12" />
+            <img
+              src="/logo-white.svg"
+              alt="Stereo Tunes Logo"
+              className="bg-primary-foreground text-primary-foreground h-14 w-14 bg-clip-text"
+            />
           </div>
         </motion.div>
 
@@ -185,7 +202,7 @@ export const RoomStart: FC = () => {
                 size="lg"
                 onClick={onCreate}
                 disabled={createState.loading}
-                className="from-primary to-accent hover:from-primary/80 hover:to-accent/80 shadow-primary/30 h-14.25 w-full max-w-sm origin-center transform-gpu bg-linear-to-r text-lg shadow-lg transition-colors transition-transform duration-300 hover:scale-105"
+                className="from-primary to-accent hover:from-primary/80 hover:to-accent/80 shadow-primary/30 h-14.25 w-full max-w-sm origin-center transform-gpu cursor-pointer bg-linear-to-r text-lg shadow-lg transition-colors transition-transform duration-300 hover:scale-105"
               >
                 <Plus className="mr-2 h-6 w-6" />
                 {createState.loading ? "Creating..." : "Create Room"}
@@ -195,11 +212,13 @@ export const RoomStart: FC = () => {
                 size="lg"
                 variant="default"
                 onClick={() => setShowJoinInput(true)}
-                className="border-border hover:border-primary/40 hover:bg-primary/10 bg-card/20 h-14.25 w-full max-w-sm origin-center transform-gpu border text-lg transition-all duration-300 hover:scale-105"
+                className="shadow-primary/10 border-border hover:border-primary/80 bg-card/30 hover:shadow-primary/20 hover:bg-primary/30 hover:text-primary-foreground text-primary-foreground/80transition-all h-14.25 w-full max-w-sm origin-center transform-gpu cursor-pointer border text-lg duration-300 hover:scale-105"
               >
                 <ArrowRight className="mr-2 h-6 w-6" />
                 Join Room
               </Button>
+
+              <UpdateModal isOpen={updateOpen} setIsOpen={setUpdateOpen} />
             </div>
           ) : (
             <motion.div
@@ -239,6 +258,15 @@ export const RoomStart: FC = () => {
               </div>
             </motion.div>
           )}
+          <div
+            onClick={() => {
+              setUpdateOpen(true);
+            }}
+            className="hover:text-primary-foreground text-primary-foreground/80 shadow-primary/10 border-border hover:border-primary/80 bg-card/30 hover:shadow-primary/20 hover:bg-primary/30 r mx-auto mt-2 flex max-w-fit cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2 text-sm shadow-lg transition-all duration-200 hover:scale-102"
+          >
+            <p>Realise notes 08.02.2026</p>
+            <ExternalLink className="h-4 w-4" />
+          </div>
           {lastError && (
             <div className="mx-auto mt-4 flex w-fit flex-col items-center rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-sm">
               <p className="text-primary-foreground leading-none opacity-80">
@@ -257,37 +285,59 @@ export const RoomStart: FC = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-3 min-[400px]:grid-cols-3 sm:gap-6"
+          className="mx-auto mt-10 grid max-w-4xl auto-rows-fr grid-cols-1 items-stretch justify-items-stretch gap-3 min-[400px]:grid-cols-6 sm:gap-6"
         >
           <SpotlightCard
-            className="shadow-primary/20 flex flex-col justify-between gap-3 rounded-xl border px-3 py-5 shadow-2xl backdrop-blur-sm min-[510px]:px-5 sm:gap-4 sm:py-10"
+            className="shadow-primary/20 flex h-full w-full flex-col items-center gap-3 rounded-xl border px-3 py-5 shadow-2xl backdrop-blur-sm min-[400px]:col-span-2 min-[510px]:px-5 sm:gap-4 sm:py-10"
             spotlightColor="rgba(205, 205, 252, 0.4)"
           >
-            <div className="text-4xl sm:mb-1">🎵</div>
+            <AudioLines className="text-primary/90 h-10 w-10" />
             <h3 className="font-semibold">Sync Playback</h3>
             <p className="text-muted-foreground text-sm">
               Everyone hears the same at the same time
             </p>
           </SpotlightCard>
           <SpotlightCard
-            className="shadow-primary/20 flex flex-col justify-between gap-3 rounded-xl border p-6 px-3 py-5 shadow-2xl backdrop-blur-sm min-[510px]:px-5 sm:gap-4 sm:py-10"
+            className="shadow-primary/20 flex h-full w-full flex-col items-center gap-3 rounded-xl border p-6 px-3 py-5 shadow-2xl backdrop-blur-sm min-[400px]:col-span-2 min-[510px]:px-5 sm:gap-4 sm:py-10"
             spotlightColor="rgba(205, 205, 252, 0.4)"
           >
-            <div className="text-4xl sm:mb-1">💬</div>
+            <MessageCircleMore className="text-primary/80 h-10 w-10" />
             <h3 className="font-semibold">Chat</h3>
             <p className="text-muted-foreground text-sm">
               Share your thoughts and reactions instantly
             </p>
           </SpotlightCard>
           <SpotlightCard
-            className="shadow-primary/20 flex flex-col gap-3 rounded-xl border p-6 px-3 py-5 shadow-2xl backdrop-blur-sm min-[510px]:px-5 sm:gap-4 sm:py-10"
+            className="shadow-primary/20 flex h-full w-full flex-col items-center gap-3 rounded-xl border p-6 px-3 py-5 shadow-2xl backdrop-blur-sm min-[400px]:col-span-2 min-[510px]:px-5 sm:gap-4 sm:py-10"
             spotlightColor="rgba(220, 220, 220, 0.4)"
           >
-            <div className="text-4xl sm:mb-1">🎧</div>
+            <HeadphonesIcon className="text-primary/80 h-10 w-10" />
             <h3 className="font-semibold">Shared Queue</h3>
             <p className="text-muted-foreground text-sm">
               Add tracks and build playlists together
             </p>
+          </SpotlightCard>
+          <SpotlightCard
+            className="shadow-primary/20 flex h-full w-full flex-col items-center gap-3 rounded-xl border p-6 px-3 py-5 shadow-2xl backdrop-blur-sm min-[400px]:col-span-2 min-[400px]:col-start-2 min-[510px]:px-5 sm:gap-4 sm:py-10"
+            spotlightColor="rgba(220, 220, 220, 0.4)"
+          >
+            <Flame className="text-primary/80 h-10 w-10" />
+            <h3 className="font-semibold">Reactions</h3>
+            <p className="text-muted-foreground text-sm">
+              Drop reactions in sync — save best moments
+            </p>
+            <Badge className="text-primary bg-primary/20">New</Badge>
+          </SpotlightCard>
+          <SpotlightCard
+            className="shadow-primary/20 flex h-full w-full flex-col items-center gap-3 rounded-xl border p-6 px-3 py-5 shadow-2xl backdrop-blur-sm min-[400px]:col-span-2 min-[510px]:px-5 sm:gap-4 sm:py-10"
+            spotlightColor="rgba(220, 220, 220, 0.4)"
+          >
+            <Sparkles className="text-primary/80 h-10 w-10" />
+            <h3 className="font-semibold">Highlights</h3>
+            <p className="text-muted-foreground text-sm">
+              Room highlights: top tracks, moments, heroes
+            </p>
+            <Badge className="text-primary bg-primary/20">New</Badge>
           </SpotlightCard>
         </motion.div>
       </motion.div>

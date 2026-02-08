@@ -101,6 +101,27 @@ export class PlaybackService {
     return this.getPlayback(code);
   }
 
+  async playTrackAt(
+    code: string,
+    guestId: string,
+    trackId: string,
+    positionMs: number,
+    autoPlay = true,
+  ) {
+    await this.assertMember(code, guestId);
+    const now = Date.now();
+
+    await this.save(code, {
+      trackId,
+      isPlaying: !!autoPlay,
+      positionMs: Math.max(0, positionMs ?? 0),
+      updatedAt: new Date().toISOString(),
+      serverTs: now,
+    });
+
+    return this.getPlayback(code);
+  }
+
   // ЗАПУСТИТЬ ПРОИГРЫВАНИЕ ТРЕКА
   async play(code: string, guestId: string, positionMs?: number) {
     await this.assertMember(code, guestId);

@@ -274,7 +274,7 @@ export const TrackQueue: FC<TrackQueueProps> = ({
                             toast.error("Only host can peek next track");
                             return;
                           }
-                          playTrack(item.trackId, item.id);
+                          playTrack(item.id);
                         }}
                         className="active:bg-primary/20 group-hover: bg-transparent transition-all duration-200 group-hover:opacity-100 group-hover:disabled:opacity-100 xl:opacity-0 xl:disabled:opacity-0"
                         aria-label="Play this track"
