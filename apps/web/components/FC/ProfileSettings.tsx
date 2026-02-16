@@ -94,8 +94,7 @@ export const ProfileSettings: FC<{ code: string | null }> = ({ code }) => {
 
       setOpen(false);
       toast.success("Profile saved!");
-    } catch (e) {
-      console.log(e);
+    } catch {
       toast.error("Failed profile save");
     }
   };

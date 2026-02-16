@@ -66,7 +66,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
       const idx = state.messages.findIndex((m) => m.id === normalized.id);
       if (idx === -1) {
-        console.log("[incoming chat msg]", normalized);
         return { messages: [...state.messages, normalized] };
       }
 
@@ -82,7 +81,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
       const next = state.messages.slice();
       next[idx] = merged;
-      console.log("[incoming chat msg]", merged);
       return { messages: next };
     }),
   markMessageSent: (tempId, real) =>

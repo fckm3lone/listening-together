@@ -66,9 +66,6 @@ export function useRoomChat(code: string) {
   useEffect(() => {
     const list = q.data?.chatMessages ?? [];
     if (!list.length) return;
-    if (list.length) {
-      console.log("[chat query first item]", list[0].id, list[0].createdAt);
-    }
 
     for (const m of list) {
       upsertMessage({
@@ -90,7 +87,6 @@ export function useRoomChat(code: string) {
     skip: !code,
     onData: ({ data }) => {
       const m = data.data?.messageAdded;
-      console.log("SUB messageAdded", m?.id, m?.text, m?.createdAt);
 
       if (!m) return;
 
@@ -104,8 +100,6 @@ export function useRoomChat(code: string) {
         status: "sent",
         createdAt: String(m.createdAt),
       });
-
-      console.log("store len", useChatStore.getState().messages.length);
     },
   });
 

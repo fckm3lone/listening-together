@@ -215,15 +215,6 @@ export function YoutubePlayer({
         },
 
         onStateChange: (e: any) => {
-          console.log(
-            "[YT stateChange]",
-            "state=",
-            e.data,
-            "hidden=",
-            document.hidden,
-            "applyingRemote=",
-            applyingRemoteRef.current,
-          );
           if (applyingRemoteRef.current) return;
 
           const p = playerRef.current;
