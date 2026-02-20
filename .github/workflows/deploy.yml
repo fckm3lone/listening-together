@@ -28,13 +28,14 @@ jobs:
             set -euo pipefail
 
             echo "==> Go to project"
-            cd "${{ secrets.VPS_PATH }}"
+            cd "${{ secrets.VPS_REPO_PATH }}"
 
             echo "==> Update repo to latest main"
             git fetch --all --prune
             git reset --hard origin/main
 
-            echo "==> Build docker images"
+            echo "==> Build images"
+            cd "${{ secrets.VPS_INFRA_PATH }}"
             docker compose build --pull
 
   deploy:
@@ -57,7 +58,7 @@ jobs:
             set -euo pipefail
 
             echo "==> Go to project"
-            cd "${{ secrets.VPS_PATH }}"
+            cd "${{ secrets.VPS_INFRA_PATH }}"
 
             echo "==> Start/update containers"
             docker compose up -d --remove-orphans
