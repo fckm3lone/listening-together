@@ -24,7 +24,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# Optional: keep the same values at runtime (server components / logging)
+
 ARG NEXT_PUBLIC_API_HTTP
 ARG NEXT_PUBLIC_API_WS
 ARG NEXT_PUBLIC_DONATE_URL
