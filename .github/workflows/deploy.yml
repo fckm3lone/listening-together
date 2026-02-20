@@ -1,51 +1,74 @@
-name: Build & Deploy to VPS
+name: Build, Push (GHCR) & Deploy to VPS
 
 on:
   push:
     branches: ["main"]
 
 concurrency:
-  group: vps-deploy-main
+  group: stereo-tunes-main
   cancel-in-progress: true
 
+env:
+  REGISTRY: ghcr.io
+  OWNER: ${{ github.repository_owner }}
+  REPO: ${{ github.event.repository.name }}
+
 jobs:
-  build:
-    name: Build on VPS
+  build_and_push:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+
+    strategy:
+      matrix:
+        service: [api, web]
+        include:
+          - service: api
+            dockerfile: Dockerfile.api
+            image_suffix: api
+          - service: web
+            dockerfile: Dockerfile.web
+            image_suffix: web
+            build_args: |
+              NEXT_PUBLIC_API_HTTP=${{ secrets.NEXT_PUBLIC_API_HTTP }}
+              NEXT_PUBLIC_API_WS=${{ secrets.NEXT_PUBLIC_API_WS }}
+              NEXT_PUBLIC_DONATE_URL=${{ secrets.NEXT_PUBLIC_DONATE_URL }}
 
     steps:
-      - name: SSH -> Pull code + Build images
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          port: ${{ secrets.VPS_PORT }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script_stop: true
-          command_timeout: 30m
-          script: |
-            set -euo pipefail
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-            echo "==> Go to project"
-            cd "${{ secrets.VPS_REPO_PATH }}"
-
-            echo "==> Update repo to latest main"
-            git fetch --all --prune
-            git reset --hard origin/main
-
-            echo "==> Build images"
-            cd "${{ secrets.VPS_INFRA_PATH }}"
-            docker compose build --pull
+      - name: Build & push ${{ matrix.service }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          build-args: ${{ matrix.build_args }}
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.REPO }}-${{ matrix.image_suffix }}:latest
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.REPO }}-${{ matrix.image_suffix }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   deploy:
-    name: Deploy on VPS
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    needs: build
+    needs: build_and_push
+    timeout-minutes: 20
 
     steps:
-      - name: SSH -> Up containers + logs + cleanup
+      - name: SSH -> Pull images + Up
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -53,14 +76,19 @@ jobs:
           port: ${{ secrets.VPS_PORT }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script_stop: true
-          command_timeout: 30m
+          command_timeout: 20m
           script: |
             set -euo pipefail
 
-            echo "==> Go to project"
-            cd "${{ secrets.VPS_INFRA_PATH }}"
+            cd /opt/stereo-tunes
 
-            echo "==> Start/update containers"
+            echo "==> Login to GHCR"
+            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USERNAME }}" --password-stdin
+
+            echo "==> Pull latest images"
+            docker compose pull
+
+            echo "==> Up containers"
             docker compose up -d --remove-orphans
 
             echo "==> Status"
@@ -69,8 +97,5 @@ jobs:
             echo "==> Recent logs"
             docker compose logs --tail=200
 
-            echo "==> Cleanup build cache"
-            docker builder prune -af
-
-            echo "==> Cleanup dangling images"
-            docker image prune -f
+            echo "==> Logout"
+            docker logout ghcr.io
