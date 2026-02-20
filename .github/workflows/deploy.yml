@@ -22,7 +22,6 @@ jobs:
 
     strategy:
       matrix:
-        service: [api, web]
         include:
           - service: api
             dockerfile: Dockerfile.api
@@ -30,10 +29,6 @@ jobs:
           - service: web
             dockerfile: Dockerfile.web
             image_suffix: web
-            build_args: |
-              NEXT_PUBLIC_API_HTTP=${{ secrets.NEXT_PUBLIC_API_HTTP }}
-              NEXT_PUBLIC_API_WS=${{ secrets.NEXT_PUBLIC_API_WS }}
-              NEXT_PUBLIC_DONATE_URL=${{ secrets.NEXT_PUBLIC_DONATE_URL }}
 
     steps:
       - name: Checkout
@@ -49,13 +44,31 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build & push ${{ matrix.service }}
+      # API: без NEXT_PUBLIC_*
+      - name: Build & push api
+        if: matrix.service == 'api'
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ${{ matrix.dockerfile }}
-          build-args: ${{ matrix.build_args }}
           push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.REPO }}-${{ matrix.image_suffix }}:latest
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.REPO }}-${{ matrix.image_suffix }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build & push web
+        if: matrix.service == 'web'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_HTTP=${{ secrets.NEXT_PUBLIC_API_HTTP }}
+            NEXT_PUBLIC_API_WS=${{ secrets.NEXT_PUBLIC_API_WS }}
+            NEXT_PUBLIC_DONATE_URL=${{ secrets.NEXT_PUBLIC_DONATE_URL }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.REPO }}-${{ matrix.image_suffix }}:latest
             ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.REPO }}-${{ matrix.image_suffix }}:${{ github.sha }}
@@ -79,7 +92,6 @@ jobs:
           command_timeout: 20m
           script: |
             set -euo pipefail
-
             cd /opt/stereo-tunes
 
             echo "==> Login to GHCR"
