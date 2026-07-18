@@ -12,7 +12,13 @@ To run the project:
 
 Stereo Tunes is a lightweight **listen-together** web app: create a room, queue YouTube tracks, chat, react on moments, and stay synced in real time.
 
-**Live demo:** https://stereo-tunes.ru
+**Demo:** 
+
+https://github.com/user-attachments/assets/377d4f0b-1ae7-4ecf-9792-02d66b227b97
+
+
+
+
 
 ---
 
